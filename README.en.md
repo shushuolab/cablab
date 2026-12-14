@@ -116,11 +116,8 @@ The overview introduces flashcards and shows examples of all five ways to learn.
 
 <p align="center">
   <a href="docs/media/cablab-overview.mp4"><strong>▶ Watch the 35-second overview</strong></a>
-  · Silent, with Chinese captions<br />
-  <sub>Diagrams and screenshots edited into a short demo. Generation times vary.</sub>
+  · Silent, with Chinese captions
 </p>
-
-Your instance stores user accounts and learning history. Learner accounts can use all enabled learning features. The instance operator configures AI generation, web search, and voice services, and pays the providers for usage. CabLab sends the material needed for each feature to the configured service.
 
 <a id="quick-start"></a>
 
@@ -181,7 +178,7 @@ Both Docker deployments and local development read `.env` in the repository root
 
 ## Configure your model providers
 
-Set the following values in `.env` before the first start.
+Set the model options in `.env` before the first start. Your instance stores accounts and learning history. When someone uses AI generation, web search, or voice, the instance sends the material needed for that feature to the configured service. Providers set usage limits, and the instance operator pays any service charges.
 
 | Setting | Purpose |
 | --- | --- |
@@ -194,8 +191,6 @@ Set the following values in `.env` before the first start.
 The text model must support structured outputs and tool calling. Goal planning, question generation, grading, conversations, and background summaries all use `AI_TEXT_MODEL`. OpenAI-compatible endpoints use standard chat parameters. For a dedicated Model Studio workspace endpoint or a compatible gateway, set `AI_DASHSCOPE_EXTENSIONS=true` if you need to pass Model Studio reasoning or web search parameters.
 
 To use separate providers, add `AI_EMBEDDING_BASE_URL` and `AI_EMBEDDING_API_KEY` for embeddings, or `AI_IMAGE_BASE_URL` and `AI_IMAGE_API_KEY` for images, to `.env`. Requests to each dedicated endpoint use its own key.
-
-The Community Edition has no built-in action rate limit, active lesson limit, limit on concurrent jobs across tasks, or total model-call quota per generation request. Duplicate requests are handled idempotently, and a given generation task runs one job at a time. Cancellation, ownership checks, timeouts, model loop termination, and output validation still apply. External providers may impose their own limits.
 
 Voice input uses Alibaba Cloud Model Studio’s `qwen-audio-3.1-asr-flash-streaming`. Voice conversations use `qwen-audio-3.1-tts-flash` for playback, and lessons use `qwen-audio-3.1-tts-plus` for narration. When your text model also uses Model Studio, voice defaults to the same `AI_API_KEY` and region. With a different text provider, set `VOICE_MODEL_BASE_URL` and `VOICE_MODEL_API_KEY` to supply the voice service with its own credentials. Voice requests use WebSockets.
 
@@ -265,16 +260,14 @@ The APK is at `frontend/android/app/build/outputs/apk/debug/app-debug.apk`. Copy
 
 The Community Edition uses the application ID `cn.cablab.community` and builds a debug APK. Android build tools create and use a local debug signing key. Use the same key for subsequent builds so you can update an existing installation and keep its data.
 
-The current Community Edition version is `1.0.0`. Operators build and distribute APK updates themselves. The app has no built-in update checks or forced upgrades.
+The current Community Edition version is `1.0.0`. Instance operators build and distribute APK updates.
 
 ## License
 
 CabLab Community Edition’s original code is licensed under the [GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`). The license permits use, modification, distribution, and commercial use under its terms. The software is provided as is, without warranty. Third-party software and fonts retain their own licenses and copyright notices. See [NOTICE](NOTICE) and the Open Source Licenses screen under About in the app.
 
-The source repository is [shushuolab/cablab](https://github.com/shushuolab/cablab). When distributing a web build, Docker image, or APK, provide the complete corresponding source for that version, including the scripts, dependencies, and source needed to build and install it. Preserve the applicable notices. The source, build configuration, and dependency versions should match the artifacts you publish.
+The source repository is [shushuolab/cablab](https://github.com/shushuolab/cablab). When distributing a web build, Docker image, or APK, give users access to the complete corresponding source for that version, including the scripts, dependencies, and source needed to build, install, and run it. Preserve the applicable notices and match the source, build configuration, and dependency versions to the published artifacts.
 
-The source link for the web build and APK is defined in [`frontend/config/legal.ts`](frontend/config/legal.ts). Rebuild the web frontend and APK after changing the link. If you run a modified version as a network service, give users access to its corresponding source through that link. Verify that users can access your published source.
+The source link for the web build and APK is defined in [`frontend/config/legal.ts`](frontend/config/legal.ts). If you run a modified version as a network service, point that link to the corresponding source users can access. Rebuild the web frontend and APK after changing the link.
 
-The API container includes project license and Python dependency notices under `/app/legal/`. The web build and APK bundle their notices for offline reading. System dependency notices are under `/usr/share/doc/` inside the image.
-
-Include scripts required to build, install, and run the software with the corresponding source. Local emulators and manual acceptance tools can stay local. Keep instance secrets, databases, and user data private.
+The API container stores project and Python dependency notices under `/app/legal/` and system dependency notices under `/usr/share/doc/`. The web build and APK bundle their notices for offline reading. Store instance secrets, databases, and user data in your deployment environment.

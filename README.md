@@ -36,7 +36,7 @@ CabLab 围绕知识点组织学习。**题目与知识内容是同一张卡的�
 | 主动回忆 | 回到练习面，先尝试作答，再查看反馈，检验自己是否理解 |
 | 间隔复习 | 根据作答表现与记忆状态安排后续复习，再回到卡片巩固 |
 
-AI 负责帮助梳理内容、讲解、追问和练习反馈；复习安排依据学习记录与记忆状态进行调整。主图是学习流程示意，实际界面见下方截图。
+AI 可以梳理内容、讲解知识点、回答追问并反馈作答。复习安排会根据学习记录和记忆状态调整。
 
 <a id="learning-scenes"></a>
 
@@ -116,13 +116,8 @@ AI 负责帮助梳理内容、讲解、追问和练习反馈；复习安排依�
 
 <p align="center">
   <a href="docs/media/cablab-overview.mp4"><strong>▶ 观看 35 秒导览</strong></a>
-  · 静音字幕<br />
-  <sub>示意图与截图剪辑 · 演示内容</sub>
+  · 静音字幕
 </p>
-
-图片可点击查看原图。界面截图使用本项目已有的演示素材，展示社区版共有功能；两张主视觉为机制与场景示意。短片由这些图片剪辑，不表示实际生成或等待用时。
-
-学习记录和账号保存在你部署的实例中。普通账号可以使用全部学习功能；AI 生成、联网检索和语音由部署者配置，所需资料会按功能发送给相应服务，调用费用由部署者与服务商结算。
 
 <a id="quick-start"></a>
 
@@ -183,7 +178,7 @@ learn.example.com {
 
 ## 连接模型
 
-最简配置是在首次启动前填写 `.env`。
+首次启动前，在 `.env` 中填写模型配置。账号和学习记录保存在你的实例中。使用 AI 生成、联网检索或语音功能时，实例会把所需资料发给你配置的服务。用量额度由服务商决定，调用费用由部署者承担。
 
 | 配置 | 用途 |
 | --- | --- |
@@ -195,15 +190,13 @@ learn.example.com {
 
 文本生成需要模型支持相应的结构化输出与工具调用。所有用户的目标生成、出题、批改、对话与后台摘要共用 `AI_TEXT_MODEL`。向量检索使用 2048 维向量。通用端点使用标准聊天参数。百炼专属地址或兼容网关需要传递百炼的思考或联网参数时，可在 `.env` 中显式设置 `AI_DASHSCOPE_EXTENSIONS=true`。
 
-需要独立服务时，可在 `.env` 额外添加 `AI_EMBEDDING_BASE_URL`、`AI_EMBEDDING_API_KEY` 或 `AI_IMAGE_BASE_URL`、`AI_IMAGE_API_KEY`。使用独立地址时只会发送该服务自己的密钥。
+需要独立服务时，可在 `.env` 额外添加 `AI_EMBEDDING_BASE_URL`、`AI_EMBEDDING_API_KEY` 或 `AI_IMAGE_BASE_URL`、`AI_IMAGE_API_KEY`。各服务使用单独配置的密钥。
 
-社区版不设置操作频率、课堂活跃数量或跨任务并发额度，也不设置单次生成的累计调用配额。相同请求仍按幂等规则处理，同一制作任务保持互斥；任务取消、用户归属、网络超时、模型循环终止及内容格式校验继续生效。外部模型服务自身的限制由服务提供方决定。
-
-语音输入和对谈使用百炼 `qwen-audio-3.1-asr-flash-streaming`，对谈朗读使用 `qwen-audio-3.1-tts-flash`，课堂朗读使用 `qwen-audio-3.1-tts-plus`。文本模型也接百炼时，语音默认复用 `AI_API_KEY` 和对应地域的端点。文本模型使用其他供应商时，在同一份 `.env` 中单独填写 `VOICE_MODEL_BASE_URL` 和 `VOICE_MODEL_API_KEY`，避免将其他供应商的密钥发给百炼。语音通过 WebSocket 调用，不使用文本聊天接口的路径。
+语音输入和对谈使用百炼 `qwen-audio-3.1-asr-flash-streaming`，对谈朗读使用 `qwen-audio-3.1-tts-flash`，课堂朗读使用 `qwen-audio-3.1-tts-plus`。语音通过 WebSocket 调用。文本模型也接百炼时，语音默认复用 `AI_API_KEY` 和对应地域的端点。文本模型使用其他供应商时，在同一份 `.env` 中填写百炼语音的 `VOICE_MODEL_BASE_URL` 和 `VOICE_MODEL_API_KEY`。
 
 根目录 `.env` 的 `VOICE_DEFAULT` 统一控制对答如流、即时课堂和预约课堂的音色，默认为许南川（`xunanchuan_v3.1`）。旧配置字段 `LESSON_RESERVED_VOICE` 仍可读取，同一配置来源中优先使用 `VOICE_DEFAULT`。更换模型时，请填写两种语音合成模型都支持的音色。修改配置后，本地开发重启后端，Docker 部署运行 `docker compose up -d --no-deps --force-recreate api`。已有课堂音频保留原音色，配置示例见 `.env.example`。
 
-联网工具按需配置。百炼 MCP 搜索和网页读取使用 `DASHSCOPE_MCP_API_KEY`，知乎搜索使用 `ZHIHU_ACCESS_SECRET`。文件整理和资料搜索由 API 进程读取数据库中的任务并执行，无需部署额外节点。
+联网工具按需配置。百炼 MCP 搜索和网页读取使用 `DASHSCOPE_MCP_API_KEY`，知乎搜索使用 `ZHIHU_ACCESS_SECRET`。API 进程从数据库读取并执行文件整理和资料搜索任务。
 
 ## 账号与备份
 
@@ -258,9 +251,9 @@ pip install -r backend/requirements.txt
 
 APK 位于 `frontend/android/app/build/outputs/apk/debug/app-debug.apk`。把文件复制到手机上即可安装。若已通过 ADB 连接一台设备，也可以在仓库根目录运行 `scripts/install-android.sh --skip-build` 覆盖安装。首次打开时输入自己部署的学习端 HTTPS 地址，再用该实例的账号登录。
 
-社区版的应用 ID 为 `cn.cablab.community`，只构建 debug APK。Android 构建工具会自动创建并使用本机的调试密钥。要覆盖安装并保留设备上的数据，后续构建应沿用同一份调试密钥。
+社区版的应用 ID 为 `cn.cablab.community`。上述命令使用本机的调试密钥签名 APK，构建工具会自动生成这份密钥。后续构建请沿用同一份密钥，以便覆盖安装并保留设备上的数据。
 
-社区版当前版本为 `1.0.0`，不提供应用内更新检查或强制升级。更新安装包由部署者自行构建和分发。
+社区版当前版本为 `1.0.0`。更新安装包由部署者构建和分发。
 
 ## 开源许可证
 
@@ -268,16 +261,8 @@ CabLab 社区版的原创代码采用 [GNU AGPLv3，仅限第 3 版](LICENSE)（
 允许依照协议使用、修改、分发和商用；软件按现状提供，不提供任何担保。第三方软件和字体
 保留各自的许可证与版权声明，见 [NOTICE](NOTICE) 及应用内「关于 → 开源许可证」。
 
-源码仓库为 [shushuolab/cablab](https://github.com/shushuolab/cablab)。发布网页、Docker 镜像或
-APK 时，应提供与该版本对应的完整源码，包括构建和安装所需的脚本、依赖及其必要的源码，
-并保留各组件的授权声明。仓库源码、构建配置和依赖版本应与发布产物一致。
+源码仓库为 [shushuolab/cablab](https://github.com/shushuolab/cablab)。发布网页、Docker 镜像或 APK 时，请让用户能够获取对应版本的完整源码，包括构建、安装和运行所需的脚本、依赖及必要源码。请保留各组件的授权声明，并确保源码、构建配置和依赖版本与发布产物一致。
 
-网页和 APK 的源码链接固定在 [`frontend/config/legal.ts`](frontend/config/legal.ts) 中。
-更改链接后需要重新构建网页和 APK。
-修改版通过网络提供服务时，应在源码入口提供该修改版本的对应源码，不能仅链接回上游仓库。
-公开发布前请确认源码可由使用者获取；仅有私有仓库地址不满足源码提供要求。
+网页和 APK 的源码链接定义在 [`frontend/config/legal.ts`](frontend/config/legal.ts) 中。通过网络提供修改版时，请让该链接指向用户可以获取的对应版本源码。修改链接后重新构建网页和 APK。
 
-Docker 后端的许可证及 Python 依赖声明位于 `/app/legal/`；网页与 APK 的授权文本随包保存，
-无需联网即可阅读。系统依赖的声明保留在镜像的 `/usr/share/doc/` 中。
-本机模拟器和人工验收工具无需随社区版发布；构建、安装和运行所必需的脚本应随源码提供。
-实例的密钥、数据库和用户资料不属于应公开的源码。
+Docker 后端的许可证和 Python 依赖声明位于 `/app/legal/`，系统依赖声明位于 `/usr/share/doc/`。网页和 APK 内置许可证文本，可离线阅读。将实例密钥、数据库和用户资料保存在部署环境中。
