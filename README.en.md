@@ -73,26 +73,26 @@ Describe what you want to learn in a sentence or upload material you already hav
 
 The app interface, screenshots, and video captions are in Chinese. Click any screenshot to open it at full size.
 
-One Python list exercise shown as a question, graded feedback, and the card’s explanation side.
+Start by creating a learning goal. The practice screenshots show one Python list exercise from a single-choice question through grading and the card’s explanation side.
 
 <table>
   <tr>
-    <th>Answer the question</th>
-    <th>See the result and feedback</th>
+    <th>Create a learning goal</th>
+    <th>Answer a single-choice question</th>
+    <th>See the result and explanation</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="docs/media/goal-planning.png"><img src="docs/media/goal-planning.png" width="236" alt="The learner creates a goal through conversation and chooses how deeply to study." /></a></td>
+    <td align="center" valign="top"><a href="docs/media/practice-question.png"><img src="docs/media/practice-question.png" width="205" alt="The learner picks one of four options to create a shopping list in Python." /></a></td>
+    <td align="center" valign="top"><a href="docs/media/practice-feedback.png"><img src="docs/media/practice-feedback.png" width="205" alt="The result shows the grade, correct answer B, an expanded explanation, and an input field for follow-up questions." /></a></td>
+  </tr>
+  <tr>
     <th>Flip to the explanation side</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><a href="docs/media/practice-question.png"><img src="docs/media/practice-question.png" width="205" alt="A classification question asks which shopping-list expressions create Python lists." /></a></td>
-    <td align="center" valign="top"><a href="docs/media/practice-feedback.png"><img src="docs/media/practice-feedback.png" width="205" alt="The result shows the score, correct categories, an expanded explanation, and a field for follow-up questions." /></a></td>
-    <td align="center" valign="top"><a href="docs/media/practice-knowledge-card.png"><img src="docs/media/practice-knowledge-card.png" width="205" alt="The explanation side of the same card shows how to write a Python list and points out common mistakes." /></a></td>
-  </tr>
-  <tr>
-    <th>Plan a learning goal</th>
     <th>See what needs review</th>
     <th>Follow an illustrated lesson</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><a href="docs/media/goal-planning.png"><img src="docs/media/goal-planning.png" width="236" alt="A conversation for planning a learning goal." /></a></td>
+    <td align="center" valign="top"><a href="docs/media/practice-knowledge-card.png"><img src="docs/media/practice-knowledge-card.png" width="205" alt="The explanation side of the same card shows how to write a Python list and points out common mistakes." /></a></td>
     <td align="center" valign="top"><a href="docs/media/learning-summary.png"><img src="docs/media/learning-summary.png" width="172" alt="A study summary shows performance by concept, mastery, and what to review next." /></a></td>
     <td align="center" valign="top"><a href="docs/media/illustrated-lesson.png"><img src="docs/media/illustrated-lesson.png" width="236" alt="An illustrated lesson explains lighting and positioning for a portrait taken by a window." /></a></td>
   </tr>

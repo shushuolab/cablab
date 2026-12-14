@@ -73,26 +73,26 @@ AI 可以梳理内容、讲解知识点、回答追问并反馈作答。复习�
 
 ## 界面一览
 
-同一道 Python 列表题的答题卡、作答反馈和知识面。
+从创建学习目标开始。练习截图展示同一道 Python 列表单选题的题面、作答反馈和知识面。
 
 <table>
   <tr>
-    <th>在答题卡上作答</th>
-    <th>查看作答反馈</th>
+    <th>创建学习目标</th>
+    <th>回答单选题</th>
+    <th>查看判分和解析</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="docs/media/goal-planning.png"><img src="docs/media/goal-planning.png" width="236" alt="通过对话创建学习目标并选择学习深度" /></a></td>
+    <td align="center" valign="top"><a href="docs/media/practice-question.png"><img src="docs/media/practice-question.png" width="205" alt="Python 列表单选题，从四个选项中选出创建购物清单列表的正确写法" /></a></td>
+    <td align="center" valign="top"><a href="docs/media/practice-feedback.png"><img src="docs/media/practice-feedback.png" width="205" alt="单选题作答后显示判分、标准答案 B 和展开的解析，下方可以继续追问" /></a></td>
+  </tr>
+  <tr>
     <th>翻到同一张卡的知识面</th>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><a href="docs/media/practice-question.png"><img src="docs/media/practice-question.png" width="205" alt="Python 列表练习的答题卡，将不同的购物清单写法归类" /></a></td>
-    <td align="center" valign="top"><a href="docs/media/practice-feedback.png"><img src="docs/media/practice-feedback.png" width="205" alt="提交分类答案后显示判分、标准分类、展开的解析和追问输入框" /></a></td>
-    <td align="center" valign="top"><a href="docs/media/practice-knowledge-card.png"><img src="docs/media/practice-knowledge-card.png" width="205" alt="同一道题的知识面展示 Python 列表的标准写法和常见错误" /></a></td>
-  </tr>
-  <tr>
-    <th>把学习目标拆成计划</th>
     <th>看清哪里需要巩固</th>
     <th>把知识点画出来</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><a href="docs/media/goal-planning.png"><img src="docs/media/goal-planning.png" width="236" alt="通过对话规划学习目标" /></a></td>
+    <td align="center" valign="top"><a href="docs/media/practice-knowledge-card.png"><img src="docs/media/practice-knowledge-card.png" width="205" alt="同一道题的知识面展示 Python 列表的标准写法和常见错误" /></a></td>
     <td align="center" valign="top"><a href="docs/media/learning-summary.png"><img src="docs/media/learning-summary.png" width="172" alt="学习小结展示知识点表现、掌握情况和巩固建议" /></a></td>
     <td align="center" valign="top"><a href="docs/media/illustrated-lesson.png"><img src="docs/media/illustrated-lesson.png" width="236" alt="图解课堂展示窗边人像拍摄的光线与站位" /></a></td>
   </tr>
