@@ -1,9 +1,9 @@
 """掌握统计只消费独立测验事件, 不把历史分数或辅助练习当作验证。"""
 
-from datetime import timedelta
+from datetime import UTC, timedelta
 
 import pytest
-from app.core.clock import now
+from app.core.clock import local_now, now
 from app.core.database import async_session_factory
 from app.models.knowledge_point import KnowledgePoint
 from app.models.learning import KpMemoryState
@@ -40,7 +40,8 @@ async def test_retention_delta_uses_same_kps_and_historical_states(env, monkeypa
 
 async def test_assisted_and_same_day_answers_do_not_inflate_retention(env, monkeypatch):
     ids, client = env
-    start = now() - timedelta(days=18)
+    local_noon = local_now().replace(hour=12, minute=0, second=0, microsecond=0)
+    start = local_noon.astimezone(UTC) - timedelta(days=18)
     for day, assisted in ((0, False), (1, True), (8, False), (16, False), (16.1, False)):
         at = start + timedelta(days=day)
         monkeypatch.setattr(grading, "clock_now", lambda at=at: at)
