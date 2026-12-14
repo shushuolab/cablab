@@ -80,6 +80,23 @@ afterEach(() => {
   useToastStore.setState(useToastStore.getInitialState());
 });
 
+test("the composer uses its one-line height when an empty draft has a wrapped placeholder", () => {
+  const props = { onSend: () => {}, placeholder: "有疑问？和 AI 聊聊…" };
+  const { rerender } = render(h(ChatInput, { ...props, value: "", disabled: true }));
+  const input = screen.getByRole("textbox");
+  assert.equal(input.style.height, "");
+
+  Object.defineProperties(input, {
+    scrollHeight: { get: () => (input.value ? 96 : 63) },
+    offsetHeight: { value: 46 },
+    clientHeight: { value: 44 },
+  });
+  rerender(h(ChatInput, { ...props, value: "第一行\n第二行" }));
+  assert.equal(input.style.height, "98px");
+  rerender(h(ChatInput, { ...props, value: "", disabled: true }));
+  assert.equal(input.style.height, "");
+});
+
 test("an uploaded file appears in the message while AI is pending, and an idempotent batch is sent only for valid files", async () => {
   let uploaded = false;
   let notifications = 0;

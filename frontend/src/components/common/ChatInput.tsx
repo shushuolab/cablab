@@ -132,12 +132,15 @@ export default function ChatInput({
   useEffect(() => {
     if (speech.phase === "error" && speech.error) useToastStore.getState().showToast(speech.error);
   }, [speech.phase, speech.error]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = localRef.current;
     if (!el) return;
-    el.style.height = "auto";
+    // A wrapped placeholder can increase scrollHeight even with an empty draft.
+    el.style.height = "";
+    if (!text) return;
     const max = Number.parseFloat(getComputedStyle(el).maxHeight) || 120;
-    el.style.height = `${Math.min(el.scrollHeight, max)}px`;
+    const borderHeight = el.offsetHeight - el.clientHeight;
+    el.style.height = `${Math.min(el.scrollHeight + borderHeight, max)}px`;
   }, [text]);
   function resetGesture() {
     clearTimeout(holdTimer.current);
