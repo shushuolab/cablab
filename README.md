@@ -73,14 +73,26 @@ AI 可以梳理内容、讲解知识点、回答追问并反馈作答。复习�
 
 ## 界面一览
 
+同一道 Python 列表题的答题卡、作答反馈和知识面。
+
 <table>
   <tr>
-    <th>在记忆卡中理解与追问</th>
+    <th>在答题卡上作答</th>
+    <th>查看作答反馈</th>
+    <th>翻到同一张卡的知识面</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="docs/media/practice-question.png"><img src="docs/media/practice-question.png" width="205" alt="Python 列表练习的答题卡，将不同的购物清单写法归类" /></a></td>
+    <td align="center" valign="top"><a href="docs/media/practice-feedback.png"><img src="docs/media/practice-feedback.png" width="205" alt="提交分类答案后显示判分、标准分类、展开的解析和追问输入框" /></a></td>
+    <td align="center" valign="top"><a href="docs/media/practice-knowledge-card.png"><img src="docs/media/practice-knowledge-card.png" width="205" alt="同一道题的知识面展示 Python 列表的标准写法和常见错误" /></a></td>
+  </tr>
+  <tr>
+    <th>把学习目标拆成计划</th>
     <th>看清哪里需要巩固</th>
     <th>把知识点画出来</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><a href="docs/media/memory-card-example.jpg"><img src="docs/media/memory-card-example.jpg" width="199" alt="实际知识卡展示 borrow 与 lend 的含义、例句和追问入口，可返回题面继续练习" /></a></td>
+    <td align="center" valign="top"><a href="docs/media/goal-planning.png"><img src="docs/media/goal-planning.png" width="236" alt="通过对话规划学习目标" /></a></td>
     <td align="center" valign="top"><a href="docs/media/learning-summary.png"><img src="docs/media/learning-summary.png" width="172" alt="学习小结展示知识点表现、掌握情况和巩固建议" /></a></td>
     <td align="center" valign="top"><a href="docs/media/illustrated-lesson.png"><img src="docs/media/illustrated-lesson.png" width="236" alt="图解课堂展示窗边人像拍摄的光线与站位" /></a></td>
   </tr>
@@ -97,9 +109,8 @@ AI 可以梳理内容、讲解知识点、回答追问并反馈作答。复习�
 </table>
 
 <details>
-  <summary>更多界面：目标规划、课堂答疑与横屏图解</summary>
-  <p>从目标组织学习，也可以围绕正在听的课堂继续问。</p>
-  <p><a href="docs/media/goal-planning.png"><img src="docs/media/goal-planning.png" width="236" alt="通过对话规划学习目标" /></a> <a href="docs/media/lesson-questions.png"><img src="docs/media/lesson-questions.png" width="236" alt="围绕当前课堂内容继续答疑" /></a></p>
+  <summary>更多界面：知识卡示例、课堂答疑与横屏图解</summary>
+  <p><a href="docs/media/memory-card-example.jpg"><img src="docs/media/memory-card-example.jpg" width="199" alt="知识卡对比 borrow 和 lend 的含义及例句，可以继续追问" /></a> <a href="docs/media/lesson-questions.png"><img src="docs/media/lesson-questions.png" width="236" alt="围绕当前课堂内容继续答疑" /></a></p>
   <p><img src="docs/media/illustrated-board.png" alt="画着讲横屏演示：对比背对窗户与转向窗户时人像受光的区别" width="960" /></p>
 </details>
 

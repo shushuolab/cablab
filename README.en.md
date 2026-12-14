@@ -73,14 +73,26 @@ Describe what you want to learn in a sentence or upload material you already hav
 
 The app interface, screenshots, and video captions are in Chinese. Click any screenshot to open it at full size.
 
+One Python list exercise shown as a question, graded feedback, and the card’s explanation side.
+
 <table>
   <tr>
-    <th>Study a card and ask questions</th>
+    <th>Answer the question</th>
+    <th>See the result and feedback</th>
+    <th>Flip to the explanation side</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="docs/media/practice-question.png"><img src="docs/media/practice-question.png" width="205" alt="A classification question asks which shopping-list expressions create Python lists." /></a></td>
+    <td align="center" valign="top"><a href="docs/media/practice-feedback.png"><img src="docs/media/practice-feedback.png" width="205" alt="The result shows the score, correct categories, an expanded explanation, and a field for follow-up questions." /></a></td>
+    <td align="center" valign="top"><a href="docs/media/practice-knowledge-card.png"><img src="docs/media/practice-knowledge-card.png" width="205" alt="The explanation side of the same card shows how to write a Python list and points out common mistakes." /></a></td>
+  </tr>
+  <tr>
+    <th>Plan a learning goal</th>
     <th>See what needs review</th>
     <th>Follow an illustrated lesson</th>
   </tr>
   <tr>
-    <td align="center" valign="top"><a href="docs/media/memory-card-example.jpg"><img src="docs/media/memory-card-example.jpg" width="199" alt="A flashcard explains borrow and lend with example sentences and a way to ask follow-up questions." /></a></td>
+    <td align="center" valign="top"><a href="docs/media/goal-planning.png"><img src="docs/media/goal-planning.png" width="236" alt="A conversation for planning a learning goal." /></a></td>
     <td align="center" valign="top"><a href="docs/media/learning-summary.png"><img src="docs/media/learning-summary.png" width="172" alt="A study summary shows performance by concept, mastery, and what to review next." /></a></td>
     <td align="center" valign="top"><a href="docs/media/illustrated-lesson.png"><img src="docs/media/illustrated-lesson.png" width="236" alt="An illustrated lesson explains lighting and positioning for a portrait taken by a window." /></a></td>
   </tr>
@@ -97,9 +109,8 @@ The app interface, screenshots, and video captions are in Chinese. Click any scr
 </table>
 
 <details>
-  <summary>More screenshots of goal planning, lesson Q&amp;A, and a landscape diagram</summary>
-  <p>Plan a learning goal through conversation or ask questions about the lesson you’re listening to.</p>
-  <p><a href="docs/media/goal-planning.png"><img src="docs/media/goal-planning.png" width="236" alt="A conversation for planning a learning goal." /></a> <a href="docs/media/lesson-questions.png"><img src="docs/media/lesson-questions.png" width="236" alt="A learner asks a follow-up question about the current lesson." /></a></p>
+  <summary>More screenshots of a flashcard, lesson Q&amp;A, and a landscape diagram</summary>
+  <p><a href="docs/media/memory-card-example.jpg"><img src="docs/media/memory-card-example.jpg" width="199" alt="A flashcard compares borrow and lend with examples and a way to ask follow-up questions." /></a> <a href="docs/media/lesson-questions.png"><img src="docs/media/lesson-questions.png" width="236" alt="A learner asks a follow-up question about the current lesson." /></a></p>
   <p><a href="docs/media/illustrated-board.png"><img src="docs/media/illustrated-board.png" alt="A landscape diagram compares portrait lighting when facing toward and away from a window." width="960" /></a></p>
 </details>
 
