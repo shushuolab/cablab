@@ -91,7 +91,7 @@ AI 可以梳理内容、讲解知识点、回答追问并反馈作答。复习�
   </tr>
   <tr>
     <td align="center" valign="top"><a href="docs/media/audio-lesson.png"><img src="docs/media/audio-lesson.png" width="236" alt="音频课堂播放和同步文稿" /></a></td>
-    <td align="center" valign="top"><a href="docs/media/debate-stage.png"><img src="docs/media/debate-stage.png" width="236" alt="针锋相对的实际辩论舞台：与 AI 分持正反立场，通过交锋、得分和复盘展开游戏式学习" /></a><p>选立场、与 AI 交锋，查看评分和复盘。</p></td>
+    <td align="center" valign="top"><a href="docs/media/debate-stage.png"><img src="docs/media/debate-stage.png" width="205" alt="针锋相对的复盘页，展示正反方得分、关键论证和改进建议" /></a></td>
     <td align="center" valign="top"><a href="docs/media/voice-dialogue.png"><img src="docs/media/voice-dialogue.png" width="205" alt="在语音对谈中按住说话，与学习伙伴交流知识点" /></a></td>
   </tr>
 </table>

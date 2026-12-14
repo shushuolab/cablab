@@ -91,7 +91,7 @@ The app interface, screenshots, and video captions are in Chinese. Click any scr
   </tr>
   <tr>
     <td align="center" valign="top"><a href="docs/media/audio-lesson.png"><img src="docs/media/audio-lesson.png" width="236" alt="Audio lesson playback with a synchronized transcript." /></a></td>
-    <td align="center" valign="top"><a href="docs/media/debate-stage.png"><img src="docs/media/debate-stage.png" width="236" alt="The learner and AI take opposing sides in a scored debate with a recap." /></a></td>
+    <td align="center" valign="top"><a href="docs/media/debate-stage.png"><img src="docs/media/debate-stage.png" width="205" alt="The debate recap shows scores for both sides, a key argument, and feedback on what to improve." /></a></td>
     <td align="center" valign="top"><a href="docs/media/voice-dialogue.png"><img src="docs/media/voice-dialogue.png" width="205" alt="The learner holds a button to talk through a concept with the AI." /></a></td>
   </tr>
 </table>
