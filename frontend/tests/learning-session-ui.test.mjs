@@ -127,6 +127,21 @@ afterEach(() => {
   useKnowledgeCardStore.setState(useKnowledgeCardStore.getInitialState());
 });
 
+test("题面和知识面共用练习页底部的 AI 内容提示", async () => {
+  mockApi({
+    ...sessionRoutes(),
+    "GET /api/v1/sessions/review-session/next-question-poll": question(1, "练习题"),
+    "POST /api/v1/knowledge-cards/kp-1/generate": { status: "generating", card: null },
+  });
+  const user = renderSession("/learn?plan_id=review-plan&auto_start=1");
+  await clickReady(user, "翻到知识卡");
+  assert.ok(await screen.findByText("知识点答疑"));
+  const navigation = screen.getByRole("navigation", { name: "题目导航" });
+  assert.deepEqual(screen.getAllByText("内容由AI生成"), [
+    within(navigation).getByText("内容由AI生成"),
+  ]);
+});
+
 for (const fixture of [
   {
     type: "choice_single",

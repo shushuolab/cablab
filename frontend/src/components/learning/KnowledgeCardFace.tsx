@@ -325,6 +325,7 @@ const KnowledgeCardFace: FC<Props> = ({ kpId, kpTitle, active }) => {
           onStartTyping={() => completeGuide("card-chat")}
           onSend={(msg) => sendChat(kpId, msg)}
           disabled={chatLoading}
+          hideNotice
           placeholder="想问点什么…"
         />
       </div>
