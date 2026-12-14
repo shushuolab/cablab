@@ -1,0 +1,841 @@
+/* Shared UI foundation. Keep legacy component props and navigation behavior. */
+:root {
+  --gradient-brand: linear-gradient(120deg, var(--color-primary), #8b5cf6);
+  --ui-radius: 20px;
+  --ui-radius-control: 14px;
+  --ui-shadow: 0 4px 20px rgb(30 41 59 / 5%);
+}
+.page-header {
+  min-height: 48px;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+.page-header .btn-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  min-height: 44px;
+  width: 44px;
+  margin-left: -10px;
+  padding: 0;
+  border-radius: var(--ui-radius-control);
+  color: var(--color-text);
+}
+.page-header .page-title {
+  font-size: 20px;
+  line-height: 1.4;
+}
+.page-header-extra {
+  min-width: 0;
+}
+.ui-icon-button,
+.ui-text-button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  border-radius: var(--ui-radius-control);
+  background: transparent;
+  color: var(--color-primary);
+}
+.ui-icon-button {
+  width: 44px;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+.ui-text-button {
+  padding: 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+:is(.ui-icon-button, .ui-text-button, .page-header .btn-back):active:not(:disabled) {
+  background: var(--color-primary-surface);
+}
+:is(.btn-primary, .btn-secondary) {
+  border-radius: var(--ui-radius-control);
+  min-height: 44px;
+}
+:is(.btn-primary, .btn-secondary):active:not(:disabled) {
+  opacity: 0.8;
+}
+.btn-primary:not(.danger) {
+  background: var(--gradient-brand);
+}
+button:disabled {
+  cursor: default;
+}
+.ui-state {
+  text-align: center;
+  padding: 64px 20px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-height: 320px;
+  align-content: center;
+}
+.ui-state-symbol,
+.page-loading-symbol {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: var(--color-primary-surface);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+.ui-state h2 {
+  font-size: 18px;
+}
+.ui-state p {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 280px;
+}
+.ui-state > button {
+  width: auto;
+  min-width: 136px;
+  margin-top: 12px;
+}
+.page-loading {
+  gap: 14px;
+}
+.page-loading-text,
+.loading-overlay-text {
+  color: var(--color-text);
+}
+.ui-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgb(15 23 42 / 35%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.ui-sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: min(88dvh, 900px);
+  background: var(--color-bg);
+  border-radius: 24px 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--safe-bottom);
+  box-shadow: var(--shadow-sheet);
+  outline: none;
+}
+.ui-sheet-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 9px;
+  background: var(--color-border);
+  margin: 10px auto 0;
+  flex-shrink: 0;
+}
+.ui-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 8px 20px;
+  gap: 12px;
+}
+.ui-sheet-header h2 {
+  font-size: 18px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ui-sheet-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 20px 24px;
+  min-height: 0;
+}
+
+.ui-sheet-footer {
+  flex-shrink: 0;
+  border-top: 1px solid var(--color-border);
+  padding: 12px 20px 16px;
+  background: var(--color-bg);
+}
+
+.ui-sheet-backdrop--page {
+  top: var(--safe-top);
+  bottom: calc(56px + var(--safe-bottom));
+  align-items: stretch;
+  background: var(--color-bg);
+}
+
+.ui-sheet--page {
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding-bottom: 0;
+}
+
+.ui-sheet--page .ui-sheet-header {
+  min-height: 56px;
+  padding: 4px 12px;
+}
+
+.ui-sheet--page .ui-sheet-header h2 {
+  flex: 1;
+  text-align: center;
+  font-size: 16px;
+}
+
+.ui-sheet--page .ui-sheet-body {
+  flex: 1;
+  padding-top: 12px;
+}
+
+body:has(.app-layout.immersive) .ui-sheet-backdrop--page {
+  bottom: 0;
+}
+
+body:has(.app-layout.immersive) .ui-sheet--page .ui-sheet-footer {
+  padding-bottom: calc(16px + var(--safe-bottom));
+}
+
+.ui-form-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 17px;
+  background: var(--color-primary);
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.ui-form-primary:active:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+.ui-form-primary:disabled {
+  opacity: 0.45;
+}
+.ui-form-note {
+  margin-top: 8px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.ui-time-dates {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-top: 12px;
+  padding-bottom: 4px;
+  overscroll-behavior-x: contain;
+}
+.ui-time-dates button {
+  flex: 0 0 auto;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ui-time-dates button[aria-pressed="true"] {
+  background: var(--color-primary-surface);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-dark);
+}
+.ui-time-dates button:active {
+  background: var(--color-primary-tint);
+}
+.ui-time-columns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+.ui-number-field {
+  width: 104px;
+  min-width: 0;
+}
+.ui-number-label {
+  display: block;
+  margin-bottom: 8px;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.ui-time-colon {
+  padding-top: 24px;
+  font-size: 30px;
+  color: var(--color-primary-dark);
+}
+.ui-wheel-frame {
+  position: relative;
+}
+.ui-wheel-selection {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 44px;
+  transform: translateY(-50%);
+  border-radius: 12px;
+  background: var(--color-primary-surface);
+  pointer-events: none;
+}
+.ui-number-wheel {
+  position: relative;
+  height: 220px;
+  padding: 88px 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scroll-snap-type: y mandatory;
+  border-radius: 12px;
+}
+/* Fade the outer rows without masking the scrolling surface in Android WebView. */
+.ui-wheel-frame::before,
+.ui-wheel-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  height: 44px;
+  pointer-events: none;
+  background: linear-gradient(var(--color-bg), transparent);
+}
+.ui-wheel-frame::before {
+  top: 0;
+}
+.ui-wheel-frame::after {
+  bottom: 0;
+  transform: rotate(180deg);
+}
+.ui-number-wheel::-webkit-scrollbar {
+  display: none;
+}
+.ui-number-wheel:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.ui-wheel-frame:has(.ui-number-wheel:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+.ui-wheel-option {
+  display: block;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 22px;
+  line-height: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  scroll-snap-align: center;
+  cursor: pointer;
+}
+.ui-wheel-option[aria-selected="true"] {
+  color: var(--color-primary-dark);
+  font-size: 30px;
+  font-weight: 650;
+}
+.ui-wheel-option[data-pressed="true"] {
+  background: var(--color-primary-tint);
+}
+.ui-wheel-option[data-pointer-focus="true"]:focus {
+  outline: none;
+}
+@media (max-height: 700px) {
+  .ui-number-wheel {
+    height: 132px;
+    padding: 44px 0;
+  }
+}
+.ui-time-hint {
+  text-align: center;
+  margin-top: 18px;
+}
+.ui-editor-field {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  padding: 13px;
+  margin-top: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+.ui-editor-counter {
+  text-align: right;
+  margin-top: 7px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+.alert-dialog-card {
+  border-radius: 24px;
+  box-shadow: var(--shadow-sheet);
+}
+.tab-item {
+  margin: 0;
+  border-radius: 0;
+}
+.tab-icon {
+  width: 46px;
+  height: 28px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tab-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.7;
+}
+/* 中央入口通过图形突出，颜色和底色仅表达当前选中状态。 */
+.tab-discover .tab-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.tab-item.active {
+  background: transparent;
+}
+.tab-item.active .tab-icon {
+  background: var(--color-primary-surface);
+}
+.tab-item.active[href="/"] .tab-icon svg {
+  fill: currentColor;
+}
+.tab-item:active {
+  background: transparent;
+}
+.tab-item[data-pressed="true"] .tab-icon {
+  background: var(--color-primary-tint);
+}
+.tab-item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+}
+/* Existing conversation cards retain all fields and permissions. */
+.go-page {
+  background: var(--color-bg);
+  padding: 12px 16px 0;
+}
+.go-page .page-header {
+  flex-shrink: 0;
+  margin-bottom: 8px;
+}
+.go-msg.user .go-bubble {
+  background: var(--gradient-brand);
+  box-shadow: none;
+}
+.go-bubble.ai {
+  background: var(--color-surface);
+  box-shadow: none;
+}
+.go-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--ui-radius);
+  box-shadow: none;
+  background: var(--color-bg);
+}
+.go-card-caption,
+.go-confirm-title {
+  color: var(--color-text);
+}
+.go-card-caption {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.go-input {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+.go-send,
+.go-send-btn {
+  background: var(--gradient-brand);
+  box-shadow: none;
+}
+.go-material-entry {
+  padding: 2px 0;
+  flex-shrink: 0;
+}
+.go-material-entry button {
+  font-size: 12px;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 22px;
+  min-height: 36px;
+}
+.go-page :is(.depth-option-card, .time-option-card) {
+  border-width: 1px;
+  border-radius: 14px;
+  background: var(--color-bg);
+}
+.go-page :is(.depth-option-card, .time-option-card).selected {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-surface);
+}
+.go-page :is(.depth-option-card, .time-option-card):active {
+  background: var(--color-primary-tint);
+}
+.go-page .time-option-value {
+  color: var(--color-text);
+  font-size: 26px;
+}
+.go-page .time-option-card.selected .time-option-value {
+  color: var(--color-primary);
+}
+.go-card-done-hint {
+  color: var(--color-text-secondary);
+}
+.go-badge-recommend {
+  background: var(--color-primary);
+  box-shadow: none;
+}
+.go-file-btn:active:not(:disabled) {
+  background: var(--color-surface);
+}
+.go-file-row[role="button"]:active {
+  background: var(--color-surface);
+}
+.go-kp-act {
+  min-width: 44px;
+  min-height: 44px;
+}
+.ui-sheet .go-sheet-body {
+  padding: 0;
+  overflow: visible;
+}
+.ui-sheet .go-sheet-foot {
+  padding: 16px 0 0;
+}
+.go-note-state {
+  font-size: 12px;
+  min-height: 28px;
+  color: var(--color-text-secondary);
+}
+.go-note-state span {
+  color: var(--color-danger);
+}
+.go-file-sections {
+  font-size: 13px;
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+.go-file-sections summary {
+  min-height: 32px;
+  cursor: pointer;
+}
+.go-file-sections p {
+  padding: 5px 0;
+  color: var(--color-text-secondary);
+}
+.go-thinking {
+  color: var(--color-text-secondary);
+}
+.go-material-entry button {
+  min-height: 44px;
+}
+:is(.go-file-btn, .go-sheet-delete, .go-retry-btn) {
+  min-height: 44px;
+  min-width: 44px;
+}
+.go-chips-bar button {
+  min-height: 44px;
+}
+.alert-dialog-card:focus {
+  outline: none;
+}
+/* Goal settings use the same compact rows and selection treatment as switching. */
+.ui-sheet .os-mode {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  border-width: 1px;
+  border-radius: 14px;
+  padding: 12px;
+  min-height: 72px;
+}
+.os-option-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-primary);
+  background: var(--color-primary-surface);
+}
+.os-option-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ui-sheet .os-mode.active {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-surface);
+}
+.os-mode.active .os-mode-label {
+  color: var(--color-text);
+}
+.os-option-check {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.os-mode.active .os-option-check {
+  color: white;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.ui-sheet .os-manage {
+  margin: 4px 0 18px;
+}
+.ui-sheet .os-delete {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 4px;
+  margin: 18px 0 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  text-decoration: none;
+}
+.ui-sheet .os-save {
+  margin-top: 12px;
+  background: var(--gradient-brand);
+}
+.ui-sheet .os-save:disabled {
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+.ui-sheet .os-save:active:not(:disabled) {
+  opacity: 0.8;
+}
+/* Compact plan summary inside the continuous conversation. */
+.go-confirm-card {
+  padding: 14px;
+}
+.go-confirm-head {
+  margin-bottom: 4px;
+}
+.go-confirm-title {
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+.go-confirm-overview {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.go-confirm-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 4px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.go-confirm-section {
+  padding: 12px 0;
+}
+.go-confirm-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0;
+}
+.go-confirm-structure .go-chapter,
+.go-outline-card:not(.compact) .go-chapter {
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.go-confirm-structure .go-chapter + .go-chapter,
+.go-outline-card:not(.compact) .go-chapter + .go-chapter {
+  margin-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+.go-chapter-row {
+  padding: 10px;
+  min-height: 64px;
+}
+.go-chapter-chip[data-status="completed"] {
+  color: var(--color-text-secondary);
+  background: transparent;
+  font-weight: 400;
+  padding: 0;
+}
+.go-chapter-desc {
+  color: var(--color-text-secondary);
+}
+.go-chapter-body {
+  background: var(--color-surface);
+  margin: 0 6px 6px;
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+.go-tag {
+  background: var(--color-primary-surface);
+  color: var(--color-primary);
+  box-shadow: none;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.go-commit-btn {
+  box-shadow: none;
+  height: 48px;
+  letter-spacing: 0;
+}
+.go-chips-bar .go-chip {
+  box-shadow: none;
+  font-size: 12px;
+}
+.go-material-entry button {
+  border: 0;
+  padding: 0 8px;
+}
+/* File detail separates metadata, actual digest and optional guidance. */
+.go-file-overview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 16px;
+}
+.go-file-overview strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.go-file-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  color: var(--color-primary);
+  background: var(--color-primary-surface);
+}
+.go-sheet-meta {
+  margin-top: 5px;
+  font-size: 11px;
+  gap: 4px;
+  color: var(--color-text-secondary);
+}
+.go-file-warning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+.go-file-warning svg {
+  flex-shrink: 0;
+  color: var(--color-warning);
+}
+.go-sheet-section-title {
+  font-size: 15px;
+  color: var(--color-text);
+  letter-spacing: 0;
+}
+.go-sheet-section-title small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+.go-sheet-digest-hint {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.go-file-sections {
+  padding: 0 12px;
+  background: var(--color-bg);
+}
+.go-file-sections summary {
+  padding-block: 12px;
+  min-height: 44px;
+  line-height: 20px;
+}
+.go-file-sections summary:active {
+  color: var(--color-primary);
+}
+.go-file-sections p {
+  border-top: 1px solid var(--color-border);
+  padding: 10px 0;
+}
+.go-sheet-note-input {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+.go-sheet-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+}
+.go-sheet-delete:active:not(:disabled) {
+  background: var(--color-surface);
+}

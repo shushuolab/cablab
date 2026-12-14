@@ -1,0 +1,42 @@
+/* AI 消息统一使用 32px 形象；卡片、用户消息与输入栏保持原来的布局。 */
+.ai-chat-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
+  text-align: left;
+}
+
+.ai-chat-avatar {
+  position: relative;
+  display: block;
+  grid-column: 1;
+  grid-row: 1;
+  width: 32px;
+  height: 32px;
+  margin-top: 5px;
+  pointer-events: none;
+}
+
+.ai-chat-avatar .home-mascot-shadow {
+  display: none;
+}
+
+.ai-chat-avatar .home-mascot-svg {
+  filter: none;
+}
+
+.ai-chat-avatar .home-mascot-svg,
+.ai-chat-avatar .home-mascot-svg * {
+  animation: none;
+  transition: none;
+}
+
+.ai-chat-row > :is(.go-bubble, .result-chat-bubble, .dispute-bubble, .kc-chat-bubble) {
+  grid-column: 2;
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}

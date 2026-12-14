@@ -1,0 +1,136 @@
+/* Layout */
+.app-layout {
+  --lesson-capsule-space: 0px;
+  display: flex;
+  flex-direction: column;
+  /* #root adds safe-top padding, so subtract it here — otherwise the layout
+     is safe-top taller than the viewport and the whole window scrolls. */
+  min-height: calc(100dvh - var(--safe-top));
+}
+
+.app-content {
+  flex: 1;
+  padding-bottom: calc(56px + var(--safe-bottom) + var(--lesson-capsule-space));
+}
+
+/* Immersive routes (learning session + summary): no tab bar, and the whole
+   viewport gets a faint brand wash at the top so the white question card has
+   something to float on. Pages manage their own bottom safe-area clearance. */
+.app-layout.immersive {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(99, 102, 241, 0.07),
+      rgba(99, 102, 241, 0.02) 24%,
+      transparent 42%
+    ),
+    var(--color-surface);
+}
+
+.app-layout.immersive .app-content {
+  padding-bottom: 0;
+}
+
+.app-layout.immersive.has-lesson-capsule .app-content {
+  padding-bottom: calc(var(--lesson-capsule-space) + var(--safe-bottom));
+}
+
+.app-layout.has-lesson-capsule {
+  --lesson-capsule-space: 80px;
+}
+
+/* Tab bar — fixed bottom */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(56px + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  display: flex;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  z-index: 100;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  transition: color 0.2s;
+}
+
+.tab-item svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tab-label {
+  font-size: 11px;
+  line-height: 1;
+}
+
+.tab-item.active {
+  color: var(--color-primary);
+}
+
+/* Page container */
+.page {
+  --page-inline-padding: 16px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px var(--page-inline-padding);
+}
+
+.create-outline {
+  display: flex;
+  flex-direction: column;
+  height: calc(
+    100dvh - 56px - var(--safe-top) - var(--safe-bottom) - var(--lesson-capsule-space, 0px)
+  );
+  max-height: calc(
+    100dvh - 56px - var(--safe-top) - var(--safe-bottom) - var(--lesson-capsule-space, 0px)
+  );
+  padding: 16px;
+  overflow: hidden;
+}
+
+.create-outline > .wizard-step {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+}
+
+/* Center content for larger screens */
+@media (min-width: 769px) {
+  .app-layout {
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .app-content {
+    max-width: 100%;
+  }
+
+  .tab-bar {
+    max-width: 480px;
+    width: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Small screen adaptation */
+@media (max-width: 374px) {
+  .page {
+    --page-inline-padding: 10px;
+    padding-block: 12px;
+  }
+}

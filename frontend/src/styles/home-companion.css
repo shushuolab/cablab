@@ -1,0 +1,277 @@
+/* 首页的动作独立于外层按钮，形象移动不改变点击范围。 */
+.home-companion {
+  --companion-invite-duration: 12s;
+
+  color: inherit;
+}
+.home-companion:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.home-companion-art {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 82%;
+  pointer-events: none;
+  transition: transform 0.14s ease-out;
+}
+.home-companion[data-pressed="true"] .home-companion-art,
+.home-companion:focus-visible:active .home-companion-art {
+  transform: scale(0.94) translateY(2px);
+}
+.home-companion .home-mascot-svg {
+  animation: companionHover 6s ease-in-out infinite;
+  transition: none;
+  transform-origin: 50% 82%;
+}
+.home-companion .home-mascot-shadow {
+  width: 70px;
+  height: 8px;
+  animation: companionShadow 6s ease-in-out infinite;
+}
+.home-companion .home-mascot-eyes {
+  animation: companionBlink 6.4s ease-in-out infinite;
+}
+/* 招呼与气泡共用节奏，每轮只在 16%–28% 做一个小动作，其余时间休息。 */
+.home-companion .home-mascot-glyph-left {
+  animation: companionBracketLeft var(--companion-invite-duration) ease-in-out infinite;
+}
+.home-companion .home-mascot-glyph-right {
+  animation: companionBracketRight var(--companion-invite-duration) ease-in-out infinite;
+}
+.home-companion .home-mascot-glyph-brow {
+  animation: companionAccent var(--companion-invite-duration) ease-in-out infinite;
+}
+.home-companion .home-mascot-glyph-gaze {
+  animation: companionLook var(--companion-invite-duration) ease-in-out infinite;
+}
+.home-companion .home-mascot-fold-ear {
+  animation: companionEar var(--companion-invite-duration) ease-in-out infinite;
+}
+.home-companion .home-mascot-fold-tail {
+  animation: companionTail var(--companion-invite-duration) ease-in-out infinite;
+}
+.home-companion .home-mascot-fold-face {
+  animation: companionNod var(--companion-invite-duration) ease-in-out infinite;
+}
+.home-companion .home-mascot-hollow-body {
+  animation: companionBreathe 6s ease-in-out infinite;
+}
+.home-companion .home-mascot-hollow-face {
+  animation: companionPeek var(--companion-invite-duration) ease-in-out infinite;
+}
+.home-companion[data-motion="paused"] :is(.home-companion-art *, .home-companion-chat) {
+  animation-play-state: paused;
+}
+@keyframes companionHover {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.3deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(0.3deg);
+  }
+}
+@keyframes companionShadow {
+  0%,
+  100% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateX(-50%) scaleX(0.88);
+    opacity: 0.6;
+  }
+}
+@keyframes companionBlink {
+  0%,
+  17%,
+  22%,
+  76%,
+  81%,
+  100% {
+    transform: scaleY(1);
+  }
+  19%,
+  20%,
+  78%,
+  79% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes companionBracketLeft {
+  0%,
+  8%,
+  36%,
+  100% {
+    transform: rotate(0);
+  }
+  18% {
+    transform: rotate(-5deg);
+  }
+  26% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes companionBracketRight {
+  0%,
+  8%,
+  36%,
+  100% {
+    transform: rotate(0);
+  }
+  18% {
+    transform: rotate(5deg);
+  }
+  26% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes companionAccent {
+  0%,
+  8%,
+  36%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  18%,
+  26% {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+}
+@keyframes companionLook {
+  0%,
+  8%,
+  36%,
+  100% {
+    transform: translate(0, 0);
+  }
+  18%,
+  26% {
+    transform: translate(1px, -1px);
+  }
+}
+@keyframes companionEar {
+  0%,
+  8%,
+  36%,
+  100% {
+    transform: rotate(0);
+  }
+  16%,
+  24% {
+    transform: rotate(-8deg);
+  }
+  20%,
+  28% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes companionTail {
+  0%,
+  8%,
+  36%,
+  100% {
+    transform: rotate(0);
+  }
+  18%,
+  26% {
+    transform: rotate(7deg);
+  }
+  22% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes companionNod {
+  0%,
+  8%,
+  36%,
+  100% {
+    transform: rotate(0) translateY(0);
+  }
+  18%,
+  26% {
+    transform: rotate(-5deg) translateY(-1px);
+  }
+}
+@keyframes companionBreathe {
+  0%,
+  100% {
+    transform: scale(1, 1) skewX(0);
+  }
+  50% {
+    transform: scale(1.015, 0.985) skewX(-0.5deg);
+  }
+}
+@keyframes companionPeek {
+  0%,
+  8%,
+  36%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  18%,
+  26% {
+    transform: translate(1px, -1.5px) rotate(4deg);
+  }
+}
+
+.home-goal-conversation {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 104px;
+  height: 104px;
+}
+
+.home-goal-conversation .home-companion {
+  position: relative;
+  touch-action: pan-x pan-y;
+}
+
+.home-companion-chat {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 34px;
+  height: 30px;
+  color: inherit;
+  opacity: 0.7;
+  transform: rotate(5deg) scale(0.94);
+  transform-origin: 25% 100%;
+  animation: companionInvite var(--companion-invite-duration) ease-in-out infinite;
+  pointer-events: none;
+}
+.home-companion-chat svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.home-companion-chat-outline {
+  fill: currentColor;
+  fill-opacity: 0.08;
+}
+@keyframes companionInvite {
+  0%,
+  8%,
+  36%,
+  100% {
+    opacity: 0.7;
+    transform: rotate(5deg) scale(0.94);
+  }
+  18%,
+  26% {
+    opacity: 1;
+    transform: translateY(-2px) rotate(-4deg) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-companion-art,
+  .home-companion-art *,
+  .home-companion-chat {
+    animation: none !important;
+    transition: none !important;
+  }
+}

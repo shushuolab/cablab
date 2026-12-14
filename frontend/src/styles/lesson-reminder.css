@@ -1,0 +1,57 @@
+.lesson-reminder-permission {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 4px 8px 4px 12px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.lesson-reminder-hint {
+  margin: 6px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.lesson-reminder-permission > svg {
+  flex-shrink: 0;
+}
+
+.lesson-reminder-permission > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lesson-reminder-enable {
+  flex: 0 0 auto;
+  min-width: 60px;
+  min-height: 44px;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.lesson-reminder-enable:active:not(:disabled) {
+  background: #eef2ff;
+}
+
+.lesson-reminder-enable:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.lesson-reminder-hint {
+  margin: 0 0 10px;
+  text-align: center;
+}

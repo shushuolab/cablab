@@ -1,0 +1,53 @@
+name: cablab-community
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cablab
+      POSTGRES_DB: cablab_community
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请先运行 scripts/setup.sh}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cablab -d cablab_community"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: deploy/backend.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      APP_ENVIRONMENT: production
+      DATABASE_URL: postgresql+asyncpg://cablab:${POSTGRES_PASSWORD}@db:5432/cablab_community
+      SECRET_KEY: ${SECRET_KEY:?请先运行 scripts/setup.sh}
+    volumes:
+      - storage:/app/storage
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:80"
+
+volumes:
+  database:
+  storage:

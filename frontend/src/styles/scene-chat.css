@@ -1,0 +1,673 @@
+/* Full-screen conversation: scenery, articulated companion and fixed speech viewport. */
+.app-layout.voice-session {
+  background: var(--color-bg);
+}
+.scene-chat {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  height: calc(100dvh - var(--safe-top));
+  min-height: 0;
+  padding: 0 20px calc(16px + var(--safe-bottom));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text);
+  background: #e8ddcf;
+  --flow-table: 61%;
+  --flow-mascot-size: min(66vw, calc((100dvh - var(--safe-top)) * 0.3), 285px);
+}
+.flow-environment {
+  position: absolute;
+  inset: calc(-1 * var(--safe-top)) 0 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.flow-environment img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.scene-chat[data-period="day"] {
+  background: #ebe6de;
+}
+.scene-chat[data-period="night"] {
+  background: #40322f;
+}
+.scene-chat[data-period="night"] .flow-header,
+.scene-chat[data-period="night"] .flow-header .flow-icon-button,
+.scene-chat[data-period="night"] .flow-topic-name {
+  color: #fff1df;
+}
+.scene-chat[data-period="night"] .flow-topic-pill {
+  color: #fff1df;
+  background: rgb(28 28 41 / 48%);
+}
+.scene-chat[data-period="night"] .flow-header .flow-icon-button[data-pressed="true"],
+.scene-chat[data-period="night"] .flow-topic-pill[data-pressed="true"] {
+  background: rgb(255 238 208 / 20%);
+}
+.scene-chat[data-period="night"] .flow-speech-bubble {
+  background: radial-gradient(
+    ellipse at 85% 0%,
+    rgb(255 241 218 / 97%),
+    rgb(242 227 208 / 95%) 76%
+  );
+  box-shadow:
+    inset 0 2px 3px rgb(255 248 231 / 75%),
+    inset 0 -4px 9px rgb(90 60 43 / 10%),
+    0 1px 0 rgb(210 171 123 / 24%);
+}
+.scene-chat[data-period="night"] .flow-speech-tail {
+  color: #f2e3d0;
+}
+.flow-header {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  min-height: 56px;
+  margin: 0 -6px;
+  flex-shrink: 0;
+}
+.flow-header h1 {
+  font-size: 18px;
+  font-weight: 650;
+  text-align: center;
+}
+.flow-icon-button,
+.flow-text-button,
+.flow-transcript-button,
+.flow-sheet-dismiss,
+.kp-dropdown-outline,
+.kp-dropdown-item,
+.flow-topic-pill,
+.flow-begin-button {
+  border: 0;
+  font: inherit;
+  color: var(--color-text);
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  border-radius: 12px;
+  min-height: 44px;
+}
+.flow-icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+}
+:is(.scene-chat, .flow-sheet) button[data-pressed="true"]:not(:disabled) {
+  background: var(--color-primary-surface);
+}
+:is(.scene-chat, .flow-sheet) button:focus-visible,
+.flow-captions:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+:is(.scene-chat, .flow-sheet) button[data-pointer-focus="true"]:focus {
+  outline: none;
+}
+:is(.scene-chat, .flow-sheet) button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.flow-body {
+  flex: 1;
+  min-height: 0;
+}
+.flow-topic {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.flow-topic-pill {
+  max-width: min(86%, 380px);
+  min-height: 38px;
+  padding: 6px 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 46%);
+  backdrop-filter: blur(10px);
+  font-size: 15px;
+}
+.flow-topic-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.flow-topic-pill svg {
+  flex-shrink: 0;
+}
+.flow-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.flow-dialogue {
+  position: absolute;
+  top: clamp(100px, 14.5%, 154px);
+  left: 17%;
+  right: 6%;
+  max-width: 420px;
+  pointer-events: auto;
+}
+.flow-speech-bubble {
+  position: relative;
+  border: 1px solid rgb(255 255 255 / 64%);
+  border-radius: 25px;
+  padding: 14px 18px;
+  background: radial-gradient(
+    ellipse at 15% 0%,
+    rgb(255 254 251 / 96%),
+    rgb(246 237 227 / 89%) 76%
+  );
+  box-shadow:
+    inset 0 2px 3px rgb(255 255 255 / 72%),
+    inset 0 -4px 9px rgb(139 111 85 / 7%),
+    0 1px 0 rgb(210 190 167 / 23%);
+  filter: drop-shadow(0 8px 11px rgb(86 59 37 / 14%));
+  transition: opacity 160ms ease;
+}
+.flow-speech-tail {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 29%;
+  width: 28px;
+  height: 22px;
+  color: #f6ede3;
+  overflow: visible;
+}
+.flow-speech-bubble:has(.flow-captions[data-empty="true"]) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.flow-captions {
+  height: 5.1em;
+  width: 100%;
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 500;
+  overflow: hidden auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(70 58 48 / 20%) transparent;
+}
+.flow-caption-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.flow-captions .sent-before {
+  color: color-mix(in srgb, var(--color-text) 68%, transparent);
+}
+.flow-captions .sent-fill {
+  color: var(--color-text);
+}
+.flow-captions[data-following="true"] .sent-fill {
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  border-radius: 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.flow-captions .sent-rest {
+  color: color-mix(in srgb, var(--color-text) 42%, transparent);
+}
+.flow-record-time {
+  font-variant-numeric: tabular-nums;
+  margin-right: 10px;
+}
+.flow-record-time.ending {
+  font-weight: 650;
+  color: #fff1b8;
+}
+.flow-voice-art {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--flow-table) - var(--flow-mascot-size) * 0.93);
+  transform: translateX(-50%);
+  width: var(--flow-mascot-size);
+  height: var(--flow-mascot-size);
+}
+.flow-input-deck {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  padding-top: 28px;
+  flex-shrink: 0;
+}
+.flow-input-deck::before {
+  content: "";
+  position: absolute;
+  inset: -30px -20px calc(-16px - var(--safe-bottom));
+  z-index: -1;
+  background: linear-gradient(transparent, rgb(66 52 43 / 24%) 45%, rgb(66 52 43 / 35%));
+  pointer-events: none;
+}
+.flow-transcript-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 16px;
+  color: white;
+  font-size: 14px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+}
+.scene-chat .flow-transcript-button[data-pressed="true"] {
+  background: rgb(255 255 255 / 18%);
+}
+.voice-btn-wrap {
+  width: 100%;
+}
+.send-btn,
+.flow-begin-button {
+  width: 100%;
+  height: 54px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gradient-brand);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.send-btn {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.scene-chat .send-btn:disabled {
+  opacity: 1;
+  background: color-mix(in srgb, var(--color-primary) 38%, #c3b8b3);
+  color: rgb(255 255 255 / 66%);
+}
+.send-btn.recording {
+  background: var(--color-primary-dark);
+  transform: scale(0.985);
+}
+.send-btn.canceling {
+  background: #6e6661;
+}
+.flow-input-hint {
+  height: 21px;
+  min-height: 21px;
+  flex: 0 0 21px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 88%);
+  text-align: center;
+}
+.flow-text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+  color: var(--color-primary);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* One scene in two phases: only the controls are replaced after starting. */
+.flow-topic {
+  height: 38px;
+}
+.flow-topic-name {
+  max-width: 86%;
+  height: 38px;
+  display: block;
+  line-height: 38px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+.flow-transcript-slot {
+  height: 44px;
+  flex: 0 0 44px;
+  display: flex;
+  justify-content: center;
+}
+.flow-primary-slot {
+  width: 100%;
+  height: 54px;
+  flex: 0 0 54px;
+}
+.flow-setup-options {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(136px + var(--safe-bottom));
+  left: 20px;
+  right: 20px;
+  display: grid;
+  gap: 8px;
+}
+.flow-personality-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 8px 14px;
+  border: 1px solid rgb(255 255 255 / 78%);
+  border-radius: 20px;
+  background: rgb(255 250 244 / 88%);
+  color: var(--color-text-secondary);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow:
+    inset 0 1px 2px rgb(255 255 255 / 75%),
+    0 3px 12px rgb(63 43 27 / 5%);
+}
+.flow-personality-option[aria-pressed="true"] {
+  border-color: var(--color-primary-light);
+  background: color-mix(in srgb, var(--color-primary-surface) 94%, transparent);
+  color: var(--color-primary);
+}
+.flow-personality-option[data-pressed="true"] {
+  background: var(--color-primary-tint);
+}
+.flow-personality-option > svg {
+  flex-shrink: 0;
+}
+.flow-personality-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.flow-personality-copy strong {
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 650;
+  color: var(--color-text);
+}
+.flow-personality-copy > span {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-text-secondary);
+}
+.flow-personality-radio {
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.flow-personality-option[aria-pressed="true"] .flow-personality-radio {
+  background: var(--color-primary);
+  box-shadow: inset 0 0 0 3px var(--color-primary-surface);
+}
+:is(.scene-chat, .flow-sheet) .flow-begin-button[data-pressed="true"]:not(:disabled) {
+  background: var(--color-primary-dark);
+  transform: scale(0.985);
+}
+
+.flow-sheet .ui-sheet-body {
+  padding-top: 8px;
+}
+.flow-transcript {
+  height: min(64dvh, 760px);
+}
+.flow-sheet button {
+  flex-shrink: 0;
+}
+.flow-sheet-dismiss {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+.flow-transcript-note {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 22px;
+}
+.flow-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.flow-message-role {
+  margin-bottom: 8px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.flow-message-text {
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.flow-message.user {
+  align-self: flex-start;
+  max-width: 100%;
+}
+.flow-message.user .flow-message-role {
+  text-align: left;
+}
+.flow-message.user .flow-message-text {
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+.flow-replay {
+  margin-top: 6px;
+  color: var(--color-text-secondary);
+}
+.kp-dropdown {
+  min-height: 160px;
+}
+.kp-dropdown-loading,
+.kp-dropdown-empty {
+  padding: 36px 12px;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+.kp-dropdown-section + .kp-dropdown-section {
+  border-top: 1px solid var(--color-border);
+}
+.kp-dropdown-outline {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 8px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 15px;
+}
+.kp-dropdown-outline-name {
+  overflow-wrap: anywhere;
+}
+.kp-dropdown-chevron {
+  flex-shrink: 0;
+}
+.kp-dropdown-chevron.expanded {
+  transform: rotate(180deg);
+}
+.kp-dropdown-items {
+  padding: 4px 0 12px;
+}
+.kp-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.kp-dropdown-item.active {
+  color: var(--color-primary-dark);
+  background: var(--color-primary-surface);
+}
+.kp-dropdown-item-title {
+  overflow-wrap: anywhere;
+}
+.kp-badge {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--color-border);
+}
+.kp-badge.partial {
+  background: var(--color-primary-light);
+}
+.kp-badge.mastered {
+  background: var(--color-primary);
+}
+
+.flow-message-paragraph + .flow-message-paragraph {
+  margin-top: 10px;
+}
+.flow-message.assistant .flow-message-text {
+  background: var(--color-surface);
+  padding: 12px 16px;
+  border-radius: 14px;
+}
+.flow-transcript .ui-sheet-body {
+  flex: 1;
+}
+
+@media (max-height: 660px) {
+  .scene-chat {
+    --flow-mascot-size: min(
+      62vw,
+      calc((100dvh - var(--safe-top)) * 0.225 - var(--safe-top) * 0.3),
+      240px
+    );
+    padding-bottom: calc(10px + var(--safe-bottom));
+  }
+  .flow-header {
+    min-height: 48px;
+  }
+  .flow-topic-pill {
+    min-height: 34px;
+    font-size: 13px;
+  }
+  .flow-dialogue {
+    top: 90px;
+    left: 15%;
+    right: 5%;
+  }
+  .flow-captions {
+    font-size: 14px;
+  }
+  .flow-speech-bubble {
+    padding: 10px 14px;
+    border-radius: 20px;
+  }
+  .flow-input-deck {
+    gap: 6px;
+    padding-top: 12px;
+  }
+  .send-btn,
+  .flow-begin-button {
+    height: 49px;
+  }
+  .flow-primary-slot {
+    height: 49px;
+    flex-basis: 49px;
+  }
+  .flow-topic,
+  .flow-topic-name {
+    height: 34px;
+  }
+  .flow-topic-name {
+    line-height: 34px;
+  }
+  .flow-setup-options {
+    bottom: calc(100px + var(--safe-bottom));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .flow-personality-option {
+    position: relative;
+    min-height: 72px;
+    padding: 8px 10px;
+    border-radius: 17px;
+  }
+  .flow-personality-option > svg {
+    display: none;
+  }
+  .flow-personality-radio {
+    position: absolute;
+    top: 10px;
+    right: 9px;
+    width: 13px;
+    height: 13px;
+  }
+  .flow-personality-copy strong {
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .flow-personality-copy > span {
+    font-size: 11px;
+    line-height: 18px;
+  }
+  .flow-transcript {
+    height: 74dvh;
+  }
+}
+@media (max-width: 360px) {
+  .scene-chat {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .flow-input-deck::before {
+    left: -16px;
+    right: -16px;
+  }
+  .flow-setup-options {
+    left: 16px;
+    right: 16px;
+  }
+  .flow-personality-option {
+    gap: 10px;
+  }
+  .flow-captions {
+    font-size: 15px;
+  }
+}
+@media (max-width: 360px) and (max-height: 660px) {
+  .flow-captions {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.scene-chat, .flow-sheet) *,
+  :is(.scene-chat, .flow-sheet) *::before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

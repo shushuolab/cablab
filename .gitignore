@@ -1,0 +1,106 @@
+# =========================
+# OS / Editor
+# =========================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# =========================
+# Environment / Secrets
+# =========================
+.env
+.env.*
+!/.env.example
+*.key
+*-key.pem
+*_key.pem
+id_rsa
+id_ed25519
+*.p12
+*.pfx
+*.keystore
+*.jks
+/secrets/
+/credentials/
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+*.pip
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+
+# =========================
+# Node / Frontend
+# =========================
+node_modules/
+dist-ssr/
+.vite/
+.eslintcache
+*.tsbuildinfo
+
+# =========================
+# Database
+# =========================
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.dump
+*.dump.gz
+*.sql.gz
+
+# =========================
+# Coverage / Test
+# =========================
+htmlcov/
+coverage/
+.coverage
+.coverage.*
+coverage.xml
+coverage.json
+lcov.info
+*.cover
+.pytest_cache/
+test-results/
+playwright-report/
+blob-report/
+junit.xml
+
+# =========================
+# Logs
+# =========================
+*.log
+*.pid
+logs/
+
+# =========================
+# 本机工具与临时产物
+# =========================
+.claude/
+/AGENTS.md
+/screenshots/
+/videos/
+/backend/app.out
+/backend/storage
+/output/
+/.local-dev/
+/work/
+/backup/
+TESTING.md

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon foreground + Android 13 monochrome layer: the 记忆之环 mark in
+     white (review loop arc, returning knowledge point, center AI spark),
+     drawn on the 108dp grid inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="10.5"
+        android:strokeLineCap="round"
+        android:pathData="M78.1,60.5 A25,25 0 1,1 70.1,34.8" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M71.9,45.5 a5.6,5.6 0 1,0 11.2,0 a5.6,5.6 0 1,0 -11.2,0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,39.5 Q58,50 68.5,54 Q58,58 54,68.5 Q50,58 39.5,54 Q50,50 54,39.5 Z" />
+</vector>

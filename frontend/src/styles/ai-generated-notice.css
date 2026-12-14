@@ -1,0 +1,40 @@
+.ai-generated-notice {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.chat-composer > .ai-generated-notice {
+  margin-top: 4px;
+  text-align: center;
+}
+
+.flow-speech-bubble > .ai-generated-notice {
+  margin-top: 4px;
+  color: inherit;
+}
+
+.lesson-visual-player > .ai-generated-notice {
+  position: absolute;
+  top: calc(var(--safe-top) + 64px);
+  right: 16px;
+  z-index: 6;
+  max-width: calc(100% - 32px);
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--color-surface);
+  pointer-events: none;
+}
+
+.lesson-visual-heading > .ai-generated-notice {
+  margin-top: 4px;
+}
+
+@media (orientation: portrait) {
+  .lesson-visual-player > .ai-generated-notice {
+    display: none;
+  }
+}

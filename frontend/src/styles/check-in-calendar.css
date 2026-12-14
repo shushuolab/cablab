@@ -1,0 +1,149 @@
+.home-check-in-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: -8px -6px -8px 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.home-check-in-entry[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.home-check-in-entry:focus-visible,
+.check-in-sheet button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.home-check-in-entry[data-pointer-focus="true"]:focus,
+.check-in-sheet button[data-pointer-focus="true"]:focus {
+  outline: none;
+}
+.check-in-streak {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+.check-in-streak strong {
+  color: var(--color-primary);
+  font-size: 20px;
+}
+.check-in-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin: 16px 0 10px;
+}
+.check-in-navigation h3 {
+  min-width: 130px;
+  font-size: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.check-in-arrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.check-in-arrow[data-pressed="true"]:not(:disabled) {
+  background: var(--color-primary-tint);
+}
+.check-in-arrow:disabled {
+  color: var(--color-text-secondary);
+  opacity: 0.3;
+}
+.check-in-weekdays,
+.check-in-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+.check-in-weekdays {
+  padding: 6px 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+.check-in-days {
+  list-style: none;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.check-in-days li {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 38px;
+}
+.check-in-days li > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.check-in-days .is-checked > span,
+.check-in-legend .is-checked {
+  background: var(--color-primary);
+  color: white;
+}
+.check-in-days [aria-current="date"] > span {
+  outline: 1.5px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.check-in-days [aria-current="date"]:not(.is-checked) > span {
+  color: var(--color-primary);
+}
+.check-in-days .is-future {
+  color: var(--color-text-secondary);
+  opacity: 0.45;
+}
+.check-in-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding-top: 18px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.check-in-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.check-in-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.check-in-legend .is-today {
+  border: 1.5px solid var(--color-primary);
+}
+.check-in-status {
+  display: grid;
+  place-items: center;
+  min-height: 330px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+.check-in-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}

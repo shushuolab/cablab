@@ -1,0 +1,47 @@
+/*
+ * Global styles — split into modules under src/styles/
+ *
+ * Design principles:
+ * - Mobile-first (375px ~ 768px primary range)
+ * - Single-hand operation friendly
+ * - Content on top, controls on bottom
+ */
+
+@import "./styles/global.css";
+@import "./styles/layout.css";
+@import "./styles/common.css";
+@import "./styles/chat-attachments.css";
+@import "./styles/chat-input.css";
+@import "./styles/home.css";
+@import "./styles/mascot.css";
+@import "./styles/login.css";
+@import "./styles/wizard.css";
+@import "./styles/outline.css";
+@import "./styles/plan.css";
+@import "./styles/session.css";
+@import "./styles/question-dialogue.css";
+@import "./styles/mastery.css";
+@import "./styles/mastery-detail.css";
+@import "./styles/history.css";
+@import "./styles/knowledge.css";
+@import "./styles/scene-hub.css";
+@import "./styles/scene-chat.css";
+@import "./styles/scene-companion.css";
+@import "./styles/lesson-player.css";
+@import "./styles/lesson-chat.css";
+@import "./styles/lesson-capsule.css";
+@import "./styles/settings.css";
+@import "./styles/about.css";
+@import "./styles/onboarding.css";
+@import "./styles/guided-outline.css";
+@import "./styles/knowledge-card.css";
+@import "./styles/chat-avatar.css";
+@import "./styles/ui.css";
+@import "./styles/home-v2.css";
+@import "./styles/home-companion.css";
+@import "./styles/lesson-flow.css";
+@import "./styles/mastery-goals.css";
+@import "./styles/tab-page-header.css";
+@import "./styles/resources.css";
+@import "./styles/session-summary.css";
+@import "./styles/debate.css";

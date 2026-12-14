@@ -1,0 +1,245 @@
+/* Shared player actions: the AI entry never moves when the return action disappears. */
+.lesson-floating-actions {
+  position: absolute;
+  right: 4px;
+  bottom: 14px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+.lesson-floating-actions .lesson-back-to-live {
+  position: static;
+}
+.lesson-ask-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--gradient-brand);
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+.lesson-ask-button:disabled {
+  opacity: 0.55;
+}
+.lesson-ask-button[data-pressed="true"] {
+  filter: brightness(0.92);
+  transform: scale(0.97);
+}
+.lesson-player .lesson-script {
+  padding-bottom: 136px;
+}
+/* Editing keeps the original player visible while making room above the keyboard. */
+.lesson-player[data-lesson-chat-keyboard="true"] > .page-header,
+.lesson-player[data-lesson-chat-keyboard="true"] > .lesson-player-heading {
+  display: none;
+}
+/* The transcript is behind the chat; avoid a clipped heading above it while editing. */
+.lesson-player[data-lesson-chat-keyboard="true"] > .lesson-transcript-heading,
+.lesson-player[data-lesson-chat-keyboard="true"] > .lesson-script-wrap {
+  visibility: hidden;
+}
+.lesson-chat-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  pointer-events: none;
+}
+.lesson-chat-sheet {
+  --lesson-chat-viewport: 100dvh;
+  pointer-events: auto;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  height: min(
+    64dvh,
+    660px,
+    calc(var(--lesson-chat-viewport) - var(--lesson-chat-player-bottom, 0px))
+  );
+  max-height: calc(var(--lesson-chat-viewport) - var(--safe-top) - 8px);
+  padding-bottom: var(--safe-bottom);
+  border: 1px solid var(--color-border);
+  border-bottom: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--color-bg);
+  box-shadow: var(--shadow-sheet);
+  overflow: hidden;
+  /* 高度直接跟随播放器和系统键盘，避免布局修正产生第二段动画。 */
+}
+.lesson-chat-sheet:focus {
+  outline: none;
+}
+.lesson-chat-handle {
+  flex-shrink: 0;
+  width: 32px;
+  height: 4px;
+  margin: 9px auto 5px;
+  border-radius: 4px;
+  background: var(--color-border);
+}
+.lesson-chat-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 8px;
+}
+.lesson-chat-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  color: var(--color-primary);
+  background: var(--color-primary-surface);
+  font-size: 25px;
+}
+.lesson-chat-header > div {
+  flex: 1;
+  min-width: 0;
+}
+.lesson-chat-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.lesson-chat-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+.lesson-chat-icon[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.lesson-chat-thread {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px 18px;
+}
+.lesson-chat-welcome {
+  font-size: 14px;
+}
+.lesson-chat-welcome > p {
+  margin: 15px 0;
+}
+.lesson-chat-quote {
+  padding: 9px 12px;
+  margin: 0 0 12px;
+  border-left: 2px solid var(--color-primary);
+  border-radius: 0 12px 12px 0;
+  background: var(--color-surface);
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--color-text);
+}
+.lesson-chat-quote span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+.lesson-chat-quote p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+}
+.lesson-chat-prompts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.lesson-chat-prompts button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 12px;
+}
+.lesson-chat-prompts button span {
+  color: var(--color-text-secondary);
+}
+.lesson-chat-prompts button[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+/* 消息与思考气泡复用答题卡问一问的 result-chat 样式，仅保留课程引用。 */
+.lesson-chat-message-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lesson-chat-message.user .lesson-chat-quote {
+  margin-bottom: 8px;
+  background: var(--color-bg);
+}
+.lesson-chat-error,
+.lesson-chat-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  padding: 12px 0;
+}
+.lesson-chat-error button,
+.lesson-chat-loading button {
+  border: 0;
+  background: var(--color-primary-surface);
+  color: var(--color-primary);
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font: inherit;
+}
+.lesson-chat-error button[data-pressed="true"],
+.lesson-chat-loading button[data-pressed="true"] {
+  background: var(--color-primary-tint);
+}
+.lesson-chat-composer {
+  padding: 0 14px;
+  flex-shrink: 0;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+.lesson-chat-icon:focus-visible:not([data-pointer-focus="true"]),
+.lesson-chat-prompts button:focus-visible:not([data-pointer-focus="true"]),
+.lesson-chat-error button:focus-visible:not([data-pointer-focus="true"]),
+.lesson-chat-loading button:focus-visible:not([data-pointer-focus="true"]) {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-chat-thinking.thinking > span,
+  .lesson-chat-thinking.thinking > .thinking-text {
+    animation: none;
+  }
+}

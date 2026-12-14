@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon background: brand gradient (indigo -> violet, 135deg-ish).
+     Angle 315 = top-left to bottom-right, matching the SVG master gradient. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="315"
+        android:startColor="#6366f1"
+        android:endColor="#a855f7"
+        android:type="linear" />
+</shape>

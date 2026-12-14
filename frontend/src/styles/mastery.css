@@ -1,0 +1,245 @@
+/* 掌握页共用的保持率图表、知识点弹层和帮助样式。 */
+.ms-ret-chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.ms-ret-line {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  transition: stroke-dashoffset 1.1s ease 0.15s;
+}
+
+.ms-ret-area,
+.ms-ret-dot {
+  opacity: 0;
+  transition: opacity 0.6s ease 0.55s;
+}
+
+.ms-ret-on .ms-ret-line {
+  stroke-dashoffset: 0;
+}
+
+.ms-ret-on .ms-ret-area,
+.ms-ret-on .ms-ret-dot {
+  opacity: 1;
+}
+
+.ms-ret-last-label {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--color-primary);
+}
+
+.ms-ret-weeks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.ms-ret-week {
+  font-size: 10px;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-ret-week-last {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+@keyframes ms-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.ms-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: ms-fade 0.2s ease-out;
+}
+
+.ms-sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: var(--color-bg);
+  border-radius: 24px 24px 0 0;
+  padding-bottom: calc(14px + var(--safe-bottom));
+  animation: ms-sheet-up 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+  -webkit-overflow-scrolling: touch;
+}
+
+.ms-sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  margin: 10px auto 0;
+}
+
+.ms-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 0;
+}
+
+.ms-sheet-titles {
+  min-width: 0;
+}
+
+.ms-sheet-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.ms-sheet-domain {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.ms-sheet-close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface);
+  border: none;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ms-sheet-close:active {
+  background: var(--color-border);
+}
+
+.ms-sheet-body {
+  padding: 14px 20px 4px;
+}
+
+.ms-help-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ms-help-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 0;
+}
+
+.ms-help-item + .ms-help-item {
+  border-top: 1px solid var(--color-border);
+}
+
+.ms-help-item-vis {
+  flex: none;
+  width: 88px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ms-help-item-text {
+  min-width: 0;
+}
+
+.ms-help-item-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 3px;
+}
+
+.ms-help-item-desc {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.ms-sheet-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+}
+
+.ms-sheet-btn {
+  flex: 1;
+  height: 48px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+
+.ms-sheet-btn:active {
+  transform: scale(0.97);
+}
+
+.ms-sheet-btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 8px 18px -8px rgba(99, 102, 241, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-ret-line,
+  .ms-ret-area,
+  .ms-ret-dot,
+  .ms-sheet-overlay,
+  .ms-sheet {
+    transition: none;
+    animation: none;
+  }
+
+  .ms-ret-line {
+    stroke-dashoffset: 0;
+  }
+
+  .ms-ret-area,
+  .ms-ret-dot {
+    opacity: 1;
+  }
+}
+
+.ms-sheet-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

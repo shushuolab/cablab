@@ -1,0 +1,50 @@
+[project]
+name = "cablab"
+version = "1.0.0"
+description = "AI-driven spaced repetition learning app — backend"
+requires-python = ">=3.12"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+src = ["app", "tests"]
+
+# 启用的规则集
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort (import sorting)
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "TCH",  # flake8-type-checking
+    "RUF",  # ruff 自身规则
+]
+ignore = [
+    "E501",  # 行长度由 line-length 控制，formatter 处理
+    "RUF001",  # 字符串中使用中文全角标点是合理的中文日志/消息习惯
+    "RUF002",  # docstring 中使用中文全角标点是合理的中文注释习惯
+    "RUF003",  # 注释中使用中文全角标点是合理的中文注释习惯
+]
+
+# 每个目录的独立配置
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]  # init 中未使用的 import 允许存在
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true

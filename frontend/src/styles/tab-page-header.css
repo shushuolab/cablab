@@ -1,0 +1,54 @@
+/* 一级页面共用首页的品牌、标题和辅助信息布局。 */
+.tab-page {
+  padding: 14px 16px 28px;
+}
+.tab-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-bottom: 6px;
+  gap: 12px;
+}
+.tab-brand > span {
+  position: relative;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+.tab-brand i {
+  display: block;
+  width: 24px;
+  height: 3px;
+  border-radius: 4px;
+  background: var(--gradient-brand);
+  margin-top: 4px;
+}
+.tab-heading {
+  margin-bottom: 10px;
+}
+.tab-heading h1 {
+  color: var(--color-text);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+}
+.tab-heading p {
+  min-height: 1.4em;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 3px;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+.tab-brand button[data-pressed="true"]:not(:disabled) {
+  background: var(--color-primary-surface);
+}
+.tab-brand button[data-pressed="false"]:active:not(:disabled) {
+  background: transparent;
+}
+.tab-brand button[data-pointer-focus="true"]:focus {
+  outline: none;
+}

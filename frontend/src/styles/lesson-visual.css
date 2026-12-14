@@ -1,0 +1,731 @@
+.lesson-format-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.lesson-format-options button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 132px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  text-align: left;
+  transition:
+    background 140ms,
+    transform 140ms;
+}
+.lesson-format-options button[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary-surface);
+}
+.lesson-format-options button > svg {
+  width: 26px;
+  height: 26px;
+  color: var(--color-primary);
+}
+.lesson-format-options button strong {
+  font-size: 17px;
+  line-height: 1.3;
+}
+.lesson-format-description {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.lesson-format-check {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 50%;
+}
+[aria-pressed="true"] > .lesson-format-check {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+.lesson-format-options button:active {
+  transform: scale(0.98);
+}
+.lesson-format-options button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+body:has(.sound-booking) .tab-bar,
+body:has(.sound-booking) .lesson-player-capsule {
+  display: none;
+}
+/* 预约时隐藏了底部导航，叠加的内容选择页也应覆盖到底部。 */
+body:has(.sound-booking) .ui-sheet-backdrop--page {
+  bottom: 0;
+}
+.sound-booking.ui-sheet--page .ui-sheet-footer {
+  padding-bottom: max(16px, var(--safe-bottom));
+}
+
+.lesson-visual-player.lesson-player {
+  --lesson-caption-height: calc(18px * 3.3 + 8px);
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  width: 100%;
+  height: 100dvh;
+  padding: 0;
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+.app-layout:has(.lesson-visual-player:not([hidden])) .tab-bar,
+.app-layout:has(.lesson-visual-player:not([hidden])) .lesson-player-capsule {
+  display: none;
+}
+.lesson-visual-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  background: white;
+  overflow: hidden;
+  touch-action: pan-y;
+  container-type: size;
+}
+.lesson-visual-stage:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -4px;
+}
+.lesson-visual-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.lesson-visual-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  pointer-events: none;
+}
+.lesson-visual-cover[hidden] {
+  display: none;
+}
+.lesson-visual-cover-content {
+  width: min(100%, 600px);
+  text-align: center;
+}
+.lesson-visual-cover-label {
+  color: var(--color-primary);
+  font-size: clamp(13px, 2.4vw, 16px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.lesson-visual-cover h2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 16px 0;
+  font-size: clamp(21px, 4vw, 34px);
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.lesson-visual-cover-rule {
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin: 0 auto;
+  border-radius: 3px;
+  background: var(--color-primary);
+}
+.lesson-visual-cover p {
+  margin: 16px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.lesson-visual-media-status {
+  position: absolute;
+  bottom: 24%;
+  left: 50%;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+  font-size: 12px;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+@container (max-height: 240px) {
+  .lesson-visual-cover {
+    padding: 16px;
+  }
+  .lesson-visual-cover h2 {
+    -webkit-line-clamp: 2;
+    margin: 10px 0;
+    font-size: 20px;
+    line-height: 1.4;
+  }
+  .lesson-visual-cover p {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+}
+.lesson-visual-top,
+.lesson-visual-transport,
+.lesson-visual-utilities {
+  position: absolute;
+  z-index: 2;
+  color: var(--color-text);
+  background: transparent;
+  transition:
+    opacity 180ms ease,
+    visibility 180ms;
+}
+.lesson-visual-heading,
+.lesson-visual-app-title {
+  display: none;
+}
+.lesson-visual-top {
+  top: max(4px, var(--safe-top));
+  left: max(12px, env(safe-area-inset-left));
+  right: max(120px, calc(env(safe-area-inset-right) + 120px));
+  display: flex;
+  align-items: center;
+  height: 44px;
+  gap: 8px;
+  padding: 0;
+}
+.lesson-visual-top h1 {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.4;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lesson-visual-top button,
+.lesson-visual-actions button,
+.lesson-visual-utilities button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+.lesson-visual-top button[data-pressed="true"],
+.lesson-visual-actions button[data-pressed="true"],
+.lesson-visual-utilities button[data-pressed="true"] {
+  background: var(--color-primary-surface);
+  transform: scale(0.96);
+}
+.lesson-visual-top button:focus-visible,
+.lesson-visual-actions button:focus-visible,
+.lesson-visual-utilities button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.lesson-visual-utilities {
+  top: max(4px, var(--safe-top));
+  right: max(16px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lesson-visual-utilities button {
+  min-width: 0;
+  padding: 8px;
+  font-size: 14px;
+}
+.lesson-visual-utilities .lesson-visual-ask {
+  color: var(--color-primary);
+}
+.lesson-visual-captions {
+  position: absolute;
+  z-index: 1;
+  left: max(20px, env(safe-area-inset-left));
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(12px, var(--safe-bottom));
+  max-height: var(--lesson-caption-height);
+  max-width: 760px;
+  margin: 0 auto;
+  border-radius: 12px;
+  color: var(--color-text);
+  background: transparent;
+  font-size: 18px;
+  line-height: 1.65;
+  text-align: center;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.lesson-visual-captions[data-empty="true"] {
+  visibility: hidden;
+}
+.lesson-visual-captions p {
+  margin: 0;
+  padding: 4px 8px;
+}
+/* The seek track spans the full width; secondary actions share one quiet row. */
+.lesson-visual-transport {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px max(24px, env(safe-area-inset-right)) max(8px, var(--safe-bottom))
+    max(24px, env(safe-area-inset-left));
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--color-bg) 36%,
+    color-mix(in srgb, var(--color-surface) 60%, var(--color-border))
+  );
+}
+.lesson-visual-progress {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.lesson-visual-progress > span:last-of-type {
+  text-align: right;
+}
+.lesson-visual-progress input {
+  appearance: none;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+.lesson-visual-progress input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    var(--color-primary) 0 var(--lesson-progress),
+    var(--color-border) var(--lesson-progress) 100%
+  );
+}
+.lesson-visual-progress input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px rgb(30 41 59 / 8%);
+}
+.lesson-visual-progress input:active::-webkit-slider-thumb {
+  background: var(--color-primary-surface);
+}
+.lesson-visual-progress input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.lesson-visual-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 48px;
+}
+.lesson-visual-elapsed {
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lesson-visual-elapsed > span {
+  margin: 0 2px;
+}
+.lesson-visual-main-controls {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.lesson-visual-main-controls > button > svg {
+  width: 28px;
+  height: 28px;
+}
+.lesson-visual-actions .lesson-visual-play {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+}
+.lesson-visual-actions .lesson-visual-play > svg {
+  width: 24px;
+  height: 24px;
+}
+.lesson-visual-actions .lesson-visual-play[data-pressed="true"] {
+  background: var(--color-primary-dark);
+}
+.lesson-visual-actions > .lesson-speed-trigger,
+.lesson-visual-actions > .lesson-caption-toggle,
+.lesson-visual-actions > .lesson-visual-fullscreen {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+}
+.lesson-visual-actions > .lesson-speed-trigger {
+  margin-right: 88px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 500;
+}
+.lesson-visual-actions > .lesson-caption-toggle {
+  margin-right: 44px;
+}
+.lesson-visual-actions .lesson-caption-toggle[aria-pressed="true"] {
+  color: var(--color-primary);
+}
+.lesson-visual-pause {
+  width: 14px;
+  height: 18px;
+  border-left: 4px solid currentColor;
+  border-right: 4px solid currentColor;
+  border-radius: 1px;
+}
+.lesson-visual-top.is-hidden,
+.lesson-visual-transport.is-hidden,
+.lesson-visual-utilities.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.lesson-visual-wait {
+  text-align: center;
+  padding: 24px;
+  color: var(--color-text-secondary);
+}
+.lesson-visual-wait strong {
+  display: block;
+  font-size: 20px;
+  color: var(--color-text);
+  margin-bottom: 12px;
+}
+.lesson-visual-error {
+  color: var(--color-text-secondary);
+  padding: 8px;
+  text-align: center;
+}
+.lesson-visual-actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+@media (orientation: landscape) {
+  .lesson-visual-top::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: calc(max(4px, var(--safe-top)) + 60px);
+    z-index: -1;
+    background: linear-gradient(180deg, var(--color-bg) 40%, transparent);
+    pointer-events: none;
+  }
+  .lesson-visual-progress > span {
+    display: none;
+  }
+}
+@media (orientation: portrait) {
+  .lesson-visual-player.lesson-player {
+    display: grid;
+    grid-template-areas: "header" "heading" "board" "captions" "transport";
+    grid-template-rows: 44px auto minmax(0, 1fr) auto auto;
+    gap: 16px;
+    padding: calc(var(--safe-top) + 8px) 20px max(16px, var(--safe-bottom));
+  }
+  .lesson-visual-top {
+    grid-area: header;
+    position: static;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    height: 44px;
+    margin: 0 -8px;
+  }
+  .lesson-visual-top h1 {
+    display: none;
+  }
+  .lesson-visual-app-title {
+    display: block;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 650;
+  }
+  .lesson-visual-heading {
+    display: block;
+    grid-area: heading;
+    padding: 0 2px;
+  }
+  .lesson-visual-heading p {
+    margin: 0 0 8px;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .lesson-visual-heading h2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.4;
+  }
+  .lesson-visual-stage {
+    grid-area: board;
+    position: relative;
+    inset: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+  }
+  .lesson-visual-transport {
+    grid-area: transport;
+    position: static;
+    padding: 0;
+    background: transparent;
+  }
+  .lesson-visual-player .lesson-visual-captions {
+    grid-area: captions;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    height: calc(3.2em + 8px);
+    max-height: none;
+    border-radius: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: left;
+  }
+  .lesson-visual-captions p {
+    padding: 4px 2px;
+  }
+  .lesson-visual-progress {
+    margin-bottom: 16px;
+  }
+  .lesson-visual-actions {
+    grid-template-columns: minmax(44px, 1.25fr) 44px 56px 44px repeat(2, minmax(44px, 0.875fr));
+    column-gap: clamp(0px, calc((100vw - 320px) / 10), 8px);
+    min-height: 56px;
+  }
+  .lesson-visual-elapsed {
+    display: none;
+  }
+  .lesson-visual-main-controls {
+    display: contents;
+  }
+  .lesson-visual-main-controls > button {
+    grid-row: 1;
+    justify-self: center;
+    width: 44px;
+    height: 44px;
+  }
+  .lesson-visual-main-controls > button:first-child {
+    grid-column: 2;
+  }
+  .lesson-visual-main-controls > .lesson-visual-play {
+    grid-column: 3;
+    width: 56px;
+    height: 56px;
+  }
+  .lesson-visual-main-controls > button:last-child {
+    grid-column: 4;
+  }
+  .lesson-visual-actions > .lesson-speed-trigger,
+  .lesson-visual-actions > .lesson-caption-toggle,
+  .lesson-visual-actions > .lesson-visual-fullscreen {
+    justify-self: center;
+    margin: 0;
+  }
+  .lesson-visual-actions > .lesson-speed-trigger {
+    grid-column: 1;
+    justify-self: start;
+    padding: 0;
+    font-size: 16px;
+  }
+  .lesson-visual-actions > .lesson-caption-toggle {
+    grid-column: 5;
+  }
+  .lesson-visual-actions > .lesson-visual-fullscreen {
+    grid-column: 6;
+    justify-self: end;
+  }
+  .lesson-visual-utilities {
+    grid-area: header;
+    position: static;
+    justify-self: end;
+    align-self: center;
+    margin-right: -8px;
+  }
+}
+@media (max-width: 340px) and (orientation: portrait) {
+  .lesson-visual-player.lesson-player {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .lesson-visual-utilities button {
+    gap: 4px;
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+}
+@media (max-height: 740px) and (orientation: portrait) {
+  .lesson-format-options button {
+    min-height: 120px;
+    padding: 14px;
+    gap: 6px;
+  }
+  .lesson-visual-player.lesson-player {
+    gap: 12px;
+  }
+  .lesson-visual-heading h2 {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-visual-top,
+  .lesson-visual-transport,
+  .lesson-visual-utilities,
+  .lesson-format-options button {
+    transition: none;
+  }
+}
+
+.lesson-visual-thumbnail {
+  display: grid;
+  place-items: center;
+  flex: 0 0 100px;
+  width: 100px;
+  height: 76px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  color: var(--color-primary);
+}
+.lesson-visual-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.sound-library-item.lesson-visual-library-card {
+  min-height: 128px;
+  border: 0;
+  border-radius: 20px;
+  padding: 16px 12px;
+  background: var(--color-surface);
+}
+.sound-library-item.lesson-visual-library-card[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.sound-library-item.lesson-visual-library-card > .lesson-visual-thumbnail {
+  flex: 0 0 100px;
+}
+.lesson-visual-library-card .sound-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--color-primary);
+  background: var(--color-primary-surface);
+}
+.sound-library-item.lesson-visual-library-card > .lesson-visual-card-play {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: white;
+  background: var(--color-primary);
+}
+.sound-audio-entry.lesson-visual-ready-card,
+.sound-classroom-scroll--single-ready .sound-audio-entry.lesson-visual-ready-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 44px;
+  grid-template-rows: auto;
+  justify-items: stretch;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: auto;
+  min-height: 160px;
+  padding: 20px 16px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--color-surface);
+  text-align: left;
+}
+.lesson-visual-ready-card > .lesson-visual-thumbnail {
+  width: 112px;
+  height: 96px;
+}
+.lesson-visual-ready-card .sound-audio-copy strong {
+  font-size: 17px;
+  line-height: 1.5;
+  text-align: left;
+}
+.lesson-visual-ready-card .sound-audio-copy > .sound-tag {
+  margin: 0 0 8px;
+}
+.lesson-visual-ready-card .sound-audio-play {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+.lesson-visual-ready-card > .sound-audio-action {
+  display: none;
+}

@@ -1,0 +1,351 @@
+/* The three bodies articulate independently; these motions never affect other app mascots. */
+.flow-companion {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  --flow-cast-matrix: matrix(0.9, 0, -0.33, -0.12, 3, 1);
+  --flow-cast-opacity: 0.15;
+  --flow-cast-blur: 3px;
+  --flow-shadow-ink: 52 34 22;
+  --flow-contact-strong: 46%;
+  --flow-contact-soft: 40%;
+  --flow-key-rim: drop-shadow(-1px -1px 3px rgb(255 239 207 / 20%));
+  --flow-fill-rim: drop-shadow(0 0 0 transparent);
+}
+.flow-companion[data-lighting="day"] {
+  --flow-cast-matrix: matrix(0.9, 0, -0.08, -0.05, 1, 1);
+  --flow-cast-opacity: 0.1;
+  --flow-cast-blur: 3.5px;
+  --flow-shadow-ink: 43 39 38;
+  --flow-contact-strong: 35%;
+  --flow-contact-soft: 30%;
+  --flow-key-rim: drop-shadow(-1px -2px 2px rgb(244 248 255 / 18%));
+}
+.flow-companion[data-lighting="night"] {
+  --flow-cast-matrix: matrix(0.85, 0, 0.42, -0.16, -3, 1);
+  --flow-cast-opacity: 0.26;
+  --flow-cast-blur: 2.5px;
+  --flow-shadow-ink: 22 16 30;
+  --flow-contact-strong: 58%;
+  --flow-contact-soft: 48%;
+  --flow-key-rim: drop-shadow(2px -2px 2.5px rgb(255 211 138 / 32%));
+  --flow-fill-rim: drop-shadow(-2px -1px 2px rgb(134 170 255 / 24%));
+}
+.flow-companion-body {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.flow-voice-art .flow-companion[data-mascot="glyph"] .flow-companion-body {
+  transform: scaleX(1.08);
+}
+.flow-companion .home-mascot-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: flow-breathe 5s ease-in-out infinite;
+  transform-origin: 50% 91%;
+  filter: drop-shadow(2px 5px 3px rgb(33 27 48 / 13%));
+}
+.flow-companion .home-mascot-shadow {
+  bottom: 5%;
+  width: 72%;
+  height: 5%;
+  animation: none;
+  background: radial-gradient(ellipse, rgb(49 36 26 / 25%), transparent 70%);
+  filter: blur(2px);
+}
+.flow-companion svg g {
+  animation: none;
+  transition: transform 220ms ease;
+}
+.flow-companion .home-mascot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flow-blink 5.4s ease-in-out infinite;
+}
+.flow-companion .home-mascot-glyph-left {
+  transform-origin: 21px 55px;
+}
+.flow-companion .home-mascot-glyph-right {
+  transform-origin: 44px 56px;
+}
+.flow-companion .home-mascot-glyph-brow {
+  transform-origin: 33px 8px;
+}
+.flow-companion .home-mascot-fold-face {
+  transform-origin: 33px 40px;
+}
+.flow-companion .home-mascot-fold-ear {
+  transform-origin: 22px 30px;
+}
+.flow-companion .home-mascot-fold-tail {
+  transform-origin: 26px 51px;
+}
+.flow-companion .home-mascot-hollow-body {
+  transform-origin: 32px 58px;
+}
+.flow-companion .home-mascot-hollow-face {
+  transform-origin: 23px 26px;
+}
+
+.flow-light-defs {
+  position: absolute;
+  pointer-events: none;
+}
+.flow-companion-cast,
+.flow-contact-shadow {
+  display: none;
+}
+.flow-voice-art .flow-companion-cast {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  filter: blur(var(--flow-cast-blur));
+  opacity: var(--flow-cast-opacity);
+  pointer-events: none;
+}
+.flow-cast-shape {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 91%;
+  transform: var(--flow-cast-matrix);
+}
+.flow-voice-art .flow-companion-cast .home-mascot-svg {
+  filter: brightness(0);
+}
+.flow-voice-art .flow-contact-shadow {
+  display: block;
+  position: absolute;
+  bottom: 5%;
+  left: 14%;
+  width: 74%;
+  height: 4%;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse,
+    rgb(var(--flow-shadow-ink) / var(--flow-contact-strong)),
+    rgb(var(--flow-shadow-ink) / 13%) 40%,
+    transparent 73%
+  );
+  filter: blur(1.5px);
+}
+.flow-voice-art
+  .flow-companion:is([data-mascot="glyph"], [data-mascot="hollow"])
+  .flow-contact-shadow {
+  background:
+    radial-gradient(
+      ellipse at 19% 50%,
+      rgb(var(--flow-shadow-ink) / var(--flow-contact-strong)),
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 80% 50%,
+      rgb(var(--flow-shadow-ink) / var(--flow-contact-soft)),
+      transparent 32%
+    );
+}
+.flow-voice-art .home-mascot-shadow {
+  display: none;
+}
+.flow-voice-art .flow-companion-body .home-mascot-svg {
+  filter: var(--flow-surface-light) var(--flow-key-rim) var(--flow-fill-rim);
+}
+
+/* Listening: a forward lean, an attentive folded ear, or a curious raised shoulder. */
+.flow-companion[data-state="listening"] .home-mascot-glyph-left {
+  transform: rotate(3deg);
+}
+.flow-companion[data-state="listening"] .home-mascot-glyph-right {
+  transform: rotate(-3deg);
+}
+.flow-companion[data-state="listening"] .home-mascot-glyph-brow {
+  transform: translateY(2px) rotate(5deg);
+}
+.flow-companion[data-state="listening"] .home-mascot-glyph-gaze {
+  transform: translateY(1px) scale(1.04);
+}
+.flow-companion[data-state="listening"] .home-mascot-fold-ear {
+  transform: rotate(9deg);
+}
+.flow-companion[data-state="listening"] .home-mascot-fold-face {
+  transform: translateY(1px) rotate(3deg);
+}
+.flow-companion[data-state="listening"] .home-mascot-fold-tail {
+  transform: rotate(-7deg);
+}
+.flow-companion[data-state="listening"] .home-mascot-hollow-body {
+  transform: skewX(-3deg) scaleY(1.025);
+}
+.flow-companion[data-state="listening"] .home-mascot-hollow-face {
+  transform: rotate(5deg);
+}
+
+/* Thinking: punctuation tips, paper folds and a slow shoulder tilt have distinct rhythms. */
+.flow-companion[data-state="thinking"] .home-mascot-glyph-brow {
+  animation: flow-glyph-think 2.5s ease-in-out infinite;
+}
+.flow-companion[data-state="thinking"] .home-mascot-glyph-gaze {
+  transform: translate(-1px, -2px);
+}
+.flow-companion[data-state="thinking"] .home-mascot-fold-ear {
+  animation: flow-fold-think 3.2s ease-in-out infinite;
+}
+.flow-companion[data-state="thinking"] .home-mascot-fold-face {
+  transform: rotate(-4deg);
+}
+.flow-companion[data-state="thinking"] .home-mascot-hollow-body {
+  animation: flow-hollow-think 3.8s ease-in-out infinite;
+}
+.flow-companion[data-state="thinking"] .home-mascot-hollow-face {
+  transform: translateY(-1px);
+}
+
+/* Speaking follows actual playing + subtitle intervals. Pauses return to a quiet pose. */
+.flow-companion[data-voicing="true"] .home-mascot-glyph-left {
+  animation: flow-glyph-left 1.05s ease-in-out infinite;
+}
+.flow-companion[data-voicing="true"] .home-mascot-glyph-right {
+  animation: flow-glyph-right 1.35s ease-in-out infinite;
+}
+.flow-companion[data-voicing="true"] .home-mascot-glyph-brow {
+  animation: flow-glyph-talk 0.7s ease-in-out infinite;
+}
+.flow-companion[data-voicing="true"] .home-mascot-glyph-gaze {
+  animation: flow-glyph-gaze 1.4s ease-in-out infinite;
+}
+.flow-companion[data-voicing="true"] .home-mascot-fold-face {
+  animation: flow-fold-talk 0.85s ease-in-out infinite;
+}
+.flow-companion[data-voicing="true"] .home-mascot-fold-ear {
+  animation: flow-fold-ear 1.3s ease-in-out infinite;
+}
+.flow-companion[data-voicing="true"] .home-mascot-fold-tail {
+  animation: flow-fold-tail 1.7s ease-in-out infinite;
+}
+.flow-companion[data-voicing="true"] .home-mascot-hollow-body {
+  animation: flow-hollow-talk 1.1s ease-in-out infinite;
+}
+.flow-companion[data-voicing="true"] .home-mascot-hollow-face {
+  animation: flow-hollow-face 0.75s ease-in-out infinite;
+}
+.flow-companion[data-paused="true"] *,
+.flow-companion[data-paused="true"]::before {
+  animation-play-state: paused !important;
+}
+
+@keyframes flow-breathe {
+  50% {
+    transform: scale(1.008, 1.014);
+  }
+}
+@keyframes flow-blink {
+  0%,
+  42%,
+  46%,
+  100% {
+    transform: scaleY(1);
+  }
+  44% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes flow-glyph-think {
+  50% {
+    transform: translateY(1px) rotate(-4deg);
+  }
+}
+@keyframes flow-fold-think {
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+@keyframes flow-hollow-think {
+  50% {
+    transform: skewX(3deg) scaleY(0.98);
+  }
+}
+@keyframes flow-glyph-left {
+  50% {
+    transform: rotate(-2.4deg) scaleY(1.015);
+  }
+}
+@keyframes flow-glyph-right {
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+@keyframes flow-glyph-talk {
+  35% {
+    transform: translateY(-1.4px) rotate(5deg);
+  }
+  75% {
+    transform: translateY(0.5px) rotate(-2deg);
+  }
+}
+@keyframes flow-glyph-gaze {
+  50% {
+    transform: translateY(0.8px);
+  }
+}
+@keyframes flow-fold-talk {
+  40% {
+    transform: translateY(1px) rotate(2.5deg);
+  }
+  75% {
+    transform: rotate(-1deg);
+  }
+}
+@keyframes flow-fold-ear {
+  50% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes flow-fold-tail {
+  50% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes flow-hollow-talk {
+  45% {
+    transform: scale(1.025, 0.97) skewX(-2deg);
+  }
+  80% {
+    transform: scale(0.99, 1.015);
+  }
+}
+@keyframes flow-hollow-face {
+  50% {
+    transform: translateY(0.7px) rotate(3deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-companion *,
+  .flow-companion *::before,
+  .flow-companion *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* A style changes this same character's attitude, independently of avatar identity. */
+.flow-companion[data-state="idle"][data-mood="buddy"] .home-mascot-glyph-brow {
+  transform: rotate(3deg);
+}
+.flow-companion[data-state="idle"][data-mood="mentor"] .home-mascot-glyph-brow {
+  transform: translateY(1px) rotate(-3deg);
+}
+.flow-companion[data-state="idle"][data-mood="buddy"] .home-mascot-fold-face {
+  transform: rotate(2deg);
+}
+.flow-companion[data-state="idle"][data-mood="mentor"] .home-mascot-fold-face {
+  transform: rotate(-3deg);
+}
+.flow-companion[data-state="idle"][data-mood="buddy"] .home-mascot-hollow-body {
+  transform: skewX(-1.5deg);
+}
+.flow-companion[data-state="idle"][data-mood="mentor"] .home-mascot-hollow-face {
+  transform: translateY(-0.6px);
+}

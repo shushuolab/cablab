@@ -1,0 +1,1904 @@
+/* Sound classroom: neutral surfaces, brand accents and a shared audio identity. */
+.ui-sheet-backdrop:has(.sound-sheet) {
+  z-index: 200;
+}
+.sound-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  color: var(--color-primary-dark);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.5px;
+}
+.sound-eyebrow::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+.sound-title {
+  margin: 0;
+  font-size: 29px;
+  line-height: 1.35;
+  letter-spacing: -0.7px;
+  font-weight: 800;
+}
+.sound-description {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+.sound-meta {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+.sound-heading-row,
+.sound-section-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sound-section-label {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.sound-section-label > span {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+.sound-primary,
+.sound-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 17px;
+  padding: 12px 16px;
+  background: var(--color-primary);
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sound-secondary {
+  min-height: 46px;
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+.sound-primary:active:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+.sound-secondary:active:not(:disabled) {
+  background: var(--color-primary-surface);
+}
+:is(.sound-primary, .sound-secondary):disabled {
+  opacity: 0.45;
+}
+.sound-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.6;
+  flex-shrink: 0;
+}
+.sound-motif {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 150px;
+  height: 150px;
+  color: var(--color-primary);
+  pointer-events: none;
+}
+.sound-motif--orbit {
+  border-radius: 50%;
+  border: 1px solid var(--color-primary-tint);
+  background: repeating-radial-gradient(
+    circle at center,
+    var(--color-bg) 0,
+    var(--color-bg) 15px,
+    var(--color-primary-surface) 16px,
+    var(--color-bg) 17px
+  );
+  box-shadow: none;
+}
+.sound-motif--orbit::before {
+  content: "";
+  position: absolute;
+  inset: 17px;
+  border: 1px solid var(--color-primary-border);
+  border-bottom-color: var(--color-primary);
+  border-right-color: var(--color-primary);
+  border-radius: 50%;
+  transform: rotate(-24deg);
+}
+.sound-wave {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 56px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+.sound-wave i {
+  display: block;
+  width: 4px;
+  border-radius: 6px;
+  background: currentColor;
+}
+.sound-motif--compact {
+  width: 96px;
+  height: 96px;
+}
+.sound-motif--compact .sound-wave {
+  transform: scale(0.75);
+}
+.sound-motif--conversation {
+  width: 158px;
+  height: 104px;
+}
+.sound-motif--wave {
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+}
+.sound-motif--wave .sound-wave {
+  width: 96px;
+}
+.sound-bubble {
+  position: absolute;
+  left: 9px;
+  top: 4px;
+  width: 90px;
+  height: 59px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 23px 23px 23px 7px;
+  background: var(--color-primary-tint);
+  transform: rotate(-9deg);
+}
+.sound-bubble:last-child {
+  left: 54px;
+  top: 37px;
+  border-radius: 23px 23px 7px 23px;
+  background: var(--color-primary);
+  transform: rotate(9deg);
+}
+.sound-bubble i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+.sound-bubble:last-child i {
+  background: white;
+}
+.scene-hub.sound-scenes {
+  display: block;
+  min-height: 0;
+  padding: 14px 16px 28px;
+}
+.sound-scene-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+.sound-scene-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: clamp(198px, 29dvh, 244px);
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-bg);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sound-scene-card[data-pressed="true"] {
+  background: var(--color-primary-surface);
+  border-color: var(--color-primary-border);
+}
+.sound-scene-art {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 88px;
+  margin-bottom: 13px;
+}
+.sound-scene-art .sound-motif--orbit {
+  border: 0;
+  background: var(--color-primary-surface);
+  box-shadow: none;
+}
+.sound-scene-art .sound-motif--orbit::before {
+  inset: 10px;
+  border-width: 3px;
+}
+.sound-scene-art .sound-wave {
+  background: transparent;
+}
+.sound-scene-copy {
+  display: grid;
+  gap: 4px;
+  padding-right: 27px;
+}
+.sound-scene-copy strong {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+.sound-scene-copy > span {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+.sound-scene-arrow {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+  transform: rotate(-35deg);
+}
+.sound-scene-status {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  padding: 4px 7px;
+  background: var(--color-primary-surface);
+  border-radius: 8px;
+  color: var(--color-primary-dark);
+  font-size: 10px;
+}
+.lesson-panel.sound-classroom {
+  padding: 0;
+  display: block;
+}
+.sound-classroom .ui-text-button,
+.sound-sheet .ui-text-button {
+  font-size: 12px;
+  font-weight: 500;
+}
+.sound-target {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 13px;
+  margin: 16px 0;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-bg);
+  text-align: left;
+  cursor: pointer;
+}
+.sound-target > span {
+  min-width: 0;
+}
+.sound-target small {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--color-text-secondary);
+  font-size: 10px;
+}
+.sound-target strong {
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.sound-target svg {
+  flex-shrink: 0;
+  transform: rotate(90deg);
+  color: var(--color-text-secondary);
+}
+.sound-target:active {
+  background: var(--color-primary-surface);
+}
+.sound-empty {
+  text-align: center;
+}
+.sound-empty .sound-motif {
+  width: 130px;
+  height: 130px;
+  margin: 18px auto;
+}
+.sound-empty h3 {
+  font-size: 20px;
+  line-height: 1.5;
+}
+.sound-empty p {
+  margin-top: 8px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.sound-empty .sound-primary {
+  margin-top: 18px;
+}
+.sound-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 49px;
+  padding: 12px 0;
+  margin-top: 14px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sound-setting-row > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  text-align: right;
+}
+.sound-setting-row:active {
+  background: var(--color-primary-surface);
+}
+.sound-course-card,
+.sound-preparing {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 23px;
+}
+.sound-course-card .sound-motif {
+  margin: 12px auto 16px;
+}
+.sound-course-title {
+  font-size: 23px;
+  line-height: 1.4;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
+}
+.sound-course-card .sound-primary,
+.sound-preparing .sound-primary {
+  margin-top: 18px;
+}
+.sound-preparing {
+  border: 0;
+  padding: 0;
+}
+.sound-preparing .sound-course-title {
+  margin-top: 8px;
+}
+.sound-preparing > .sound-motif {
+  margin: 24px auto;
+}
+.sound-preparing .sound-heading-row > strong {
+  font-size: 14px;
+}
+.sound-progress {
+  height: 5px;
+  margin-top: 18px;
+  border-radius: 6px;
+  background: var(--color-primary-tint);
+  overflow: hidden;
+}
+.sound-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: inherit;
+}
+.sound-arrangements,
+.sound-more-lessons {
+  margin-top: 24px;
+}
+.sound-reservation {
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border);
+}
+.sound-reservation h3 {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.sound-reservation .sound-meta {
+  margin-top: 5px;
+}
+.sound-reservation-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+.sound-error {
+  color: var(--color-danger-deep);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+.sound-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  margin-top: 16px;
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+  font-size: 12px;
+  border-radius: 12px;
+}
+.sound-sheet .ui-sheet-body {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.sound-sheet .ui-state {
+  min-height: 240px;
+  padding: 32px 10px;
+}
+.sound-search {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 13px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 16px;
+}
+.sound-choice-list {
+  display: grid;
+  gap: 9px;
+}
+.sound-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 80px;
+  padding: 15px 13px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.sound-choice > span:not(.sound-checkbox, .sound-tag) {
+  flex: 1;
+  min-width: 0;
+}
+.sound-choice strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.sound-choice small {
+  display: block;
+  margin-top: 5px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+.sound-choice[aria-pressed="true"] {
+  background: var(--color-primary-surface);
+  border-color: var(--color-primary-border);
+}
+.sound-choice:active:not(:disabled) {
+  background: var(--color-primary-tint);
+}
+.sound-choice:disabled {
+  opacity: 0.55;
+}
+.sound-checkbox {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-bg);
+}
+[aria-pressed="true"] > .sound-checkbox {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+.sound-footer-note {
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  margin: 0 0 9px;
+}
+.sound-library-group {
+  margin-top: 24px;
+}
+.sound-library-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 86px;
+  padding: 14px 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  text-align: left;
+  cursor: pointer;
+}
+.sound-library-item .sound-motif {
+  width: 51px;
+  height: 58px;
+  border-radius: 14px;
+  background: var(--color-primary-surface);
+}
+.sound-library-item .sound-wave {
+  transform: scale(0.55);
+  background: transparent;
+}
+.sound-library-item > span:not(.sound-motif, .sound-library-failure-icon) {
+  flex: 1;
+  min-width: 0;
+}
+.sound-library-item strong {
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.sound-library-item small {
+  display: block;
+  font-size: 11px;
+  margin-top: 6px;
+  color: var(--color-text-secondary);
+}
+.sound-library-item > svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+.sound-library-item:active {
+  background: var(--color-primary-surface);
+}
+.sound-booking .sound-title {
+  font-size: 25px;
+}
+.sound-booking-content {
+  display: block;
+  width: 100%;
+  padding: 12px 15px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--color-surface);
+  text-align: left;
+  font: inherit;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.sound-booking-content > strong {
+  display: block;
+  margin: 4px 0 6px;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.sound-booking-content .sound-heading-row {
+  min-height: 18px;
+}
+.sound-booking-change {
+  font-size: 12px;
+  color: var(--color-primary-dark);
+}
+.sound-booking-content:active:not(:disabled) {
+  background: var(--color-primary-surface);
+}
+.sound-booking-section {
+  margin-top: 14px;
+}
+.sound-booking .sound-setting-row {
+  margin-top: 0;
+  min-height: 44px;
+  padding: 9px 0;
+}
+.sound-time-row > strong {
+  color: var(--color-primary-dark);
+  font-size: 23px;
+  line-height: 1.5;
+  letter-spacing: -0.6px;
+}
+.sound-time-row + .sound-meta {
+  margin-top: 5px;
+}
+.sound-duration-options {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.sound-duration-options--reservation {
+  grid-template-columns: repeat(3, 1fr);
+}
+.sound-duration-options button {
+  min-height: 42px;
+  padding: 7px 2px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sound-duration-options button[aria-pressed="true"] {
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary-border);
+}
+.sound-duration-options button:active {
+  background: var(--color-primary-tint);
+}
+.sound-preference-preview {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+.sound-booking-error {
+  padding: 13px;
+  margin-top: 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-danger) 6%, var(--color-bg));
+}
+.sound-success-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 24px 0 20px;
+  border-radius: 50%;
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+}
+.sound-success-summary {
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  margin-top: 22px;
+}
+.sound-success-time {
+  display: block;
+  margin: 15px 0;
+  font-size: 34px;
+  line-height: 1.4;
+  letter-spacing: -1px;
+  color: var(--color-primary-dark);
+  overflow-wrap: anywhere;
+}
+.sound-success-summary h3 {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.sound-reminder-status {
+  margin-top: 22px;
+}
+
+.sound-library-end {
+  min-height: 30px;
+  padding: 14px 0;
+  text-align: center;
+}
+@media (max-height: 760px) {
+  .sound-booking .ui-sheet-body > .sound-eyebrow {
+    display: none;
+  }
+  .sound-booking .ui-sheet-body {
+    padding-bottom: 16px;
+  }
+  .sound-empty .sound-motif {
+    width: 110px;
+    height: 110px;
+    margin: 13px auto;
+  }
+  .sound-empty .sound-motif .sound-wave {
+    transform: scale(0.85);
+  }
+  .sound-preview {
+    margin-top: 16px;
+    padding-top: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound-sheet *,
+  .sound-scenes *,
+  .sound-classroom * {
+    scroll-behavior: auto;
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Overview scrolls independently of its actions and global player. */
+.lesson-overview .app-content {
+  padding-bottom: calc(56px + var(--safe-bottom));
+}
+.sound-lesson-page {
+  height: calc(100dvh - var(--safe-top) - 56px - var(--safe-bottom));
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.lesson-panel.sound-overview {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.sound-overview > .page-header {
+  flex-shrink: 0;
+}
+.sound-classroom-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  padding: 4px 2px 24px;
+  scroll-padding: 12px;
+}
+.sound-classroom-scroll::-webkit-scrollbar {
+  display: none;
+}
+.sound-target-context {
+  margin: 0 0 20px;
+  text-align: center;
+}
+.sound-target.sound-target-chip {
+  display: inline-flex;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 44px;
+  gap: 8px;
+  padding: 8px 12px;
+  margin: 0;
+  border-radius: 24px;
+}
+.sound-target-chip strong {
+  min-width: 0;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+}
+.sound-target-chip svg:last-child {
+  transform: none;
+}
+.sound-target-chip[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.sound-overview-count {
+  margin-top: 10px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+.sound-welcome {
+  padding: clamp(0px, 4vh, 36px) 0 16px;
+}
+.sound-empty.sound-welcome .sound-motif {
+  width: clamp(130px, 23vh, 182px);
+  height: clamp(130px, 23vh, 182px);
+  margin: 0 auto 22px;
+}
+.sound-welcome .sound-tag {
+  margin-bottom: 14px;
+}
+.sound-classroom-actions {
+  flex-shrink: 0;
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+.sound-classroom-actions > .sound-primary {
+  min-height: 50px;
+  border-radius: 13px;
+}
+.sound-classroom-actions > .sound-primary[data-pressed="true"] {
+  background: var(--color-primary-dark);
+  transform: scale(0.98);
+}
+.sound-classroom-actions .sound-instant-action {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+}
+.sound-instant-action[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.sound-player-space {
+  flex-shrink: 0;
+  height: var(--lesson-capsule-space);
+}
+.lesson-overview .lesson-capsule {
+  bottom: calc(56px + var(--safe-bottom) + var(--lesson-actions-height, 107px) + 8px);
+}
+.sound-overview .sound-section-label {
+  justify-content: flex-start;
+  gap: 9px;
+  margin-bottom: 0;
+  padding-bottom: 8px;
+  font-size: 14px;
+}
+.sound-overview .sound-section-label > span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+.sound-audio-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 12px 4px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--color-text);
+  text-align: center;
+  cursor: pointer;
+}
+.sound-audio-entry > .sound-motif {
+  width: 142px;
+  height: 142px;
+  margin: 6px auto 24px;
+  flex-shrink: 0;
+}
+.sound-audio-copy {
+  min-width: 0;
+  max-width: 100%;
+}
+.sound-audio-copy > .sound-tag {
+  margin-bottom: 14px;
+}
+.sound-audio-copy > strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 23px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.sound-audio-copy > small {
+  display: block;
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+.sound-audio-play {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  margin-top: 20px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 50%;
+  color: var(--color-primary);
+}
+.sound-audio-action {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.sound-audio-entry[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.sound-audio-entry--compact {
+  flex-direction: row;
+  gap: 12px;
+  min-height: 80px;
+  border-radius: 0;
+  text-align: left;
+  border-top: 1px solid var(--color-border);
+}
+.sound-audio-entry--compact > .sound-motif {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+}
+.sound-audio-entry--compact > .sound-motif::before {
+  inset: 5px;
+}
+.sound-audio-entry--compact .sound-wave {
+  width: 96px;
+  transform: scale(0.32);
+  background: transparent;
+}
+.sound-audio-entry--compact .sound-audio-copy {
+  flex: 1;
+}
+.sound-audio-entry--compact strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.sound-audio-entry--compact .sound-tag {
+  padding: 2px 4px;
+  margin-left: 6px;
+  font-size: 10px;
+  vertical-align: middle;
+}
+.sound-audio-entry--compact small {
+  margin-top: 4px;
+  font-size: 11px;
+}
+.sound-audio-entry--compact .sound-audio-play {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+.sound-audio-entry--compact.sound-audio-entry--active {
+  border-radius: 10px;
+  background: var(--color-primary-surface);
+}
+.sound-audio-entry--active small {
+  color: var(--color-primary-dark);
+}
+.sound-overview .sound-single-course {
+  border: 0;
+  margin-top: 0;
+  padding: 0;
+}
+/* A single ready lesson fits the available space, including the player capsule. */
+.sound-classroom-scroll--single-ready {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 12px;
+}
+.sound-classroom-scroll--single-ready > .sound-target-context {
+  flex-shrink: 0;
+  margin-bottom: 8px;
+}
+.sound-classroom-scroll--single-ready > .sound-single-course {
+  flex: 1;
+  min-height: 0;
+  container: ready-lesson / size;
+}
+.sound-classroom-scroll--single-ready .sound-audio-entry {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto 58px auto;
+  justify-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 6px 4px;
+}
+.sound-classroom-scroll--single-ready .sound-audio-entry > .sound-motif {
+  width: auto;
+  height: 100%;
+  max-width: 142px;
+  max-height: 142px;
+  min-height: 0;
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+}
+.sound-classroom-scroll--single-ready .sound-audio-copy > .sound-tag {
+  margin-bottom: 8px;
+}
+.sound-classroom-scroll--single-ready .sound-audio-play,
+.sound-classroom-scroll--single-ready .sound-audio-action {
+  margin-top: 0;
+}
+@container ready-lesson (max-height: 280px) {
+  .sound-audio-entry > .sound-motif {
+    display: none;
+  }
+  .sound-classroom-scroll--single-ready .sound-audio-entry {
+    grid-template-rows: auto 48px auto;
+    align-content: center;
+  }
+  .sound-audio-copy > strong {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+  .sound-audio-play {
+    width: 48px;
+    height: 48px;
+  }
+}
+.sound-reservation-group {
+  margin-top: 20px;
+}
+.sound-reservation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 78px;
+  padding: 12px 0;
+}
+.sound-reservation-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  color: var(--color-text-secondary);
+}
+.sound-status-spinner {
+  width: 22px;
+  height: 22px;
+  border: 1.5px dashed var(--color-primary);
+  border-radius: 50%;
+  animation: sound-preparing-spin 8s linear infinite;
+}
+@keyframes sound-preparing-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sound-reservation-copy {
+  flex: 1;
+  min-width: 0;
+}
+.sound-reservation-copy h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sound-reservation-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+.sound-reservation-controls > .sound-meta {
+  font-size: 10px;
+}
+.sound-reservation.sound-reservation--spotlight {
+  flex-direction: column;
+  border: 0;
+  padding-top: 12px;
+  text-align: center;
+}
+.sound-reservation--spotlight > .sound-motif {
+  width: 110px;
+  height: 110px;
+  margin-bottom: 12px;
+}
+.sound-reservation-time {
+  margin-bottom: 14px;
+  font-size: 28px;
+  font-weight: 650;
+  color: var(--color-text);
+}
+.sound-reservation--spotlight h3 {
+  font-size: 20px;
+}
+.sound-reservation-state {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--color-primary-dark);
+}
+.sound-reservation-details .sound-title {
+  margin-top: 16px;
+  font-size: 20px;
+}
+.sound-reservation-details .sound-secondary {
+  margin-top: 24px;
+}
+.sound-overview .sound-preparing--compact {
+  margin: 20px 0;
+  padding: 12px 0;
+  border-block: 1px solid var(--color-border);
+}
+.sound-preparing--compact .sound-course-title {
+  font-size: 17px;
+}
+.sound-overview .sound-preparing .sound-course-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.sound-overview .sound-preparing > .sound-motif {
+  width: 100px;
+  height: 100px;
+  margin: 16px auto;
+}
+.sound-preparing-play[data-pressed="true"] {
+  background: var(--color-primary-dark);
+}
+.sound-preparing .sound-secondary {
+  margin-top: 14px;
+}
+@media (max-width: 350px) {
+  .sound-audio-entry--compact {
+    gap: 8px;
+  }
+  .sound-audio-entry--compact > .sound-motif {
+    width: 36px;
+    height: 36px;
+  }
+  .sound-audio-entry--compact strong {
+    font-size: 13px;
+  }
+}
+@media (max-height: 650px) {
+  .sound-target-context {
+    margin-bottom: 12px;
+  }
+  .sound-empty.sound-welcome .sound-motif {
+    width: 116px;
+    height: 116px;
+    margin-bottom: 14px;
+  }
+  .sound-welcome {
+    padding-top: 0;
+  }
+  .sound-audio-entry > .sound-motif {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 16px;
+  }
+  .sound-audio-entry--compact > .sound-motif {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound-status-spinner {
+    animation: none;
+  }
+}
+
+/* Keep the booking form in one viewport, with editing in the existing sheets. */
+.sound-booking--form .ui-sheet-body {
+  padding-top: 8px;
+  padding-bottom: 12px;
+}
+.sound-booking--form .ui-sheet-footer {
+  padding-top: 10px;
+  padding-bottom: 12px;
+}
+.sound-booking--form .sound-booking-content {
+  padding: 10px 14px;
+  border-radius: 16px;
+}
+.sound-booking--form .sound-booking-content > strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 4px 0;
+}
+.sound-booking--form .sound-booking-content > .sound-meta {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sound-booking--form .sound-booking-section {
+  margin-top: 12px;
+}
+.sound-booking--form .sound-section-label {
+  margin-bottom: 6px;
+}
+.sound-booking--form .sound-duration-options button {
+  min-height: 44px;
+}
+.sound-booking--form .sound-preference-preview {
+  margin-top: 6px;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-height: 700px) {
+  .sound-booking--form .ui-sheet-body {
+    padding-top: 4px;
+    padding-bottom: 8px;
+  }
+  .sound-booking--form .sound-booking-content {
+    padding: 8px 12px;
+  }
+  .sound-booking--form .sound-booking-content > .sound-meta {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  .sound-booking--form .sound-booking-section {
+    margin-top: 8px;
+  }
+  .sound-booking--form .sound-section-label {
+    margin-bottom: 4px;
+  }
+  .sound-booking--form .sound-time-row {
+    padding: 5px 0;
+  }
+  .sound-booking--form .sound-time-row > strong {
+    font-size: 21px;
+  }
+  .sound-booking--form .sound-time-row + .sound-meta {
+    margin-top: 3px;
+    font-size: 10px;
+  }
+  .sound-booking--form .sound-preference-preview {
+    line-height: 1.5;
+  }
+}
+
+/* 首屏只保留最近预约；完整管理集中在“我的课堂”。 */
+.sound-arrangement-summary,
+.sound-preparation-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sound-arrangement-summary {
+  margin-bottom: 12px;
+}
+.sound-arrangement-summary > span,
+.sound-preparation-summary > span {
+  flex: 1;
+  min-width: 0;
+}
+.sound-arrangement-summary strong,
+.sound-arrangement-summary small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.sound-arrangement-summary strong,
+.sound-preparation-summary {
+  font-size: 13px;
+}
+.sound-arrangement-summary small {
+  margin-top: 3px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+.sound-preparation-summary {
+  margin-top: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.sound-preparation-summary strong {
+  color: var(--color-primary-dark);
+  font-size: 12px;
+}
+:is(.sound-arrangement-summary, .sound-preparation-summary)[data-pressed="true"] {
+  background: var(--color-primary-tint);
+}
+.sound-classroom-scroll--single-ready > .sound-single-course {
+  min-height: 230px;
+}
+.sound-overview--mixed .sound-overview-count {
+  display: none;
+}
+.sound-overview--mixed .sound-arrangement-summary small {
+  display: none;
+}
+.sound-overview--mixed .sound-audio-entry > .sound-motif {
+  max-width: 64px;
+  max-height: 64px;
+}
+.sound-overview--mixed .sound-audio-copy > strong {
+  font-size: 21px;
+}
+.sound-booking-success .sound-success-heading {
+  text-align: center;
+}
+.sound-booking-success .sound-success-icon {
+  margin-inline: auto;
+  flex-shrink: 0;
+}
+.sound-success-icon > svg {
+  display: block;
+  margin: 0;
+}
+.sound-success-view {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  text-align: center;
+}
+.sound-library-tabs {
+  display: flex;
+  gap: 20px;
+  flex-shrink: 0;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+.sound-library-tabs > button {
+  flex: 1;
+  min-height: 46px;
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sound-library-tabs > button[aria-selected="true"] {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+.sound-library-tabs > button[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.sound-library-item[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.sound-library--bookings {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--safe-top) - 56px - var(--safe-bottom));
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.sound-library--bookings > .page-header {
+  flex-shrink: 0;
+}
+.sound-library--bookings > .sound-library-panel {
+  flex: 1;
+  min-height: 0;
+}
+.lesson-panel.sound-bookings-panel {
+  gap: 0;
+}
+.sound-bookings-panel .sound-reservation-group:first-child {
+  margin-top: 0;
+}
+.sound-bookings-panel .sound-reservation-group {
+  margin-bottom: 22px;
+}
+@media (max-height: 720px) {
+  .sound-overview--mixed .sound-target-context {
+    margin-bottom: 4px;
+  }
+  .sound-overview--mixed .sound-audio-entry > .sound-motif {
+    display: none;
+  }
+  .sound-overview--mixed .sound-audio-entry {
+    grid-template-rows: auto 48px auto;
+    align-content: center;
+  }
+}
+.sound-overview--mixed .sound-audio-entry > .sound-motif {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sound-overview--mixed .sound-wave {
+  transform: scale(0.55);
+}
+.sound-classroom-scroll > .ui-state {
+  min-height: 240px;
+  padding: 28px 16px;
+}
+.sound-overview .sound-welcome {
+  padding-top: 8px;
+  padding-bottom: 0;
+}
+.sound-overview .sound-reservation--spotlight {
+  padding-block: 16px;
+}
+.lesson-panel.sound-overview {
+  gap: 8px;
+}
+.sound-overview--mixed .sound-classroom-scroll--single-ready > .sound-single-course {
+  min-height: 210px;
+}
+.sound-overview--waiting .sound-reservation--spotlight > .sound-motif {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 8px;
+}
+.sound-overview--waiting .sound-reservation--spotlight .sound-wave {
+  transform: scale(0.55);
+}
+.lesson-panel.sound-bookings-panel {
+  gap: 0;
+}
+
+/* Unfinished lessons are accented; completed lessons use the neutral surface. */
+.sound-library-item--unheard {
+  background: var(--color-primary-surface);
+  border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
+}
+.sound-library-item--listened {
+  background: var(--color-surface);
+}
+.sound-library-item--listened .sound-motif {
+  background: var(--color-bg);
+}
+.sound-library-item--listened > svg {
+  color: var(--color-text-secondary);
+}
+.sound-preparing-mascot {
+  display: block;
+  width: 180px;
+  height: 135px;
+  margin: 12px auto;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+.sound-preparing-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sound-preparing-mascot--compact {
+  width: 76px;
+  height: 57px;
+  margin: 0;
+}
+/* Each scene owns its pose, pivot points and six-second work cycle. */
+
+.lesson-fold-head {
+  transform-origin: 118px 89px;
+  animation: lesson-fold-read 6s ease-in-out infinite;
+}
+.lesson-fold-ear {
+  transform-origin: 81px 70px;
+  animation: lesson-fold-ear 6s ease-in-out infinite;
+}
+.lesson-fold-wing {
+  transform-origin: 141px 102px;
+  animation: lesson-fold-write 6s ease-in-out infinite;
+}
+.lesson-fold-eyes {
+  transform-origin: 119px 72px;
+  animation: lesson-fold-blink 6s linear infinite;
+}
+.lesson-fold-ink {
+  stroke-dasharray: 40;
+  animation: lesson-fold-ink 6s linear infinite;
+}
+@keyframes lesson-fold-read {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  20%,
+  58% {
+    transform: translateY(2px) rotate(3deg);
+  }
+  78% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes lesson-fold-ear {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0);
+  }
+  66% {
+    transform: rotate(-7deg);
+  }
+  76% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes lesson-fold-write {
+  0%,
+  12%,
+  62%,
+  100% {
+    transform: rotate(0);
+  }
+  20%,
+  34%,
+  48% {
+    transform: rotate(3deg);
+  }
+  27%,
+  41%,
+  55% {
+    transform: rotate(-2deg);
+  }
+  78% {
+    transform: translate(0, -3px) rotate(-7deg);
+  }
+}
+@keyframes lesson-fold-blink {
+  0%,
+  72%,
+  76%,
+  100% {
+    transform: scaleY(1);
+  }
+  74% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes lesson-fold-ink {
+  0%,
+  10% {
+    stroke-dashoffset: 40;
+  }
+  60%,
+  90% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 40;
+  }
+}
+
+.lesson-glyph-left {
+  transform-origin: 82px 121px;
+  animation: lesson-glyph-brace 6s ease-in-out infinite;
+}
+.lesson-glyph-right {
+  transform-origin: 162px 115px;
+  animation: lesson-glyph-sort 6s ease-in-out infinite;
+}
+.lesson-glyph-brow {
+  transform-origin: 120px 32px;
+  animation: lesson-glyph-think 6s ease-in-out infinite;
+}
+.lesson-glyph-gaze {
+  animation: lesson-glyph-gaze 6s ease-in-out infinite;
+}
+.lesson-glyph-eyes {
+  transform-origin: 121px 71px;
+  animation: lesson-glyph-blink 6s linear infinite;
+}
+.lesson-glyph-card {
+  animation: lesson-glyph-card 6s ease-in-out infinite;
+}
+.lesson-glyph-mark {
+  stroke-dasharray: 30;
+  animation: lesson-glyph-mark 6s linear infinite;
+}
+@keyframes lesson-glyph-brace {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25%,
+  60% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes lesson-glyph-sort {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20%,
+  45% {
+    transform: rotate(-5deg);
+  }
+  65%,
+  80% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes lesson-glyph-think {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-9deg);
+  }
+  25%,
+  55% {
+    transform: translateY(2px) rotate(-3deg);
+  }
+  75% {
+    transform: translateY(-2px) rotate(-12deg);
+  }
+}
+@keyframes lesson-glyph-gaze {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  20%,
+  60% {
+    transform: translate(1px, 4px);
+  }
+  75% {
+    transform: translate(5px, 1px);
+  }
+}
+@keyframes lesson-glyph-blink {
+  0%,
+  83%,
+  87%,
+  100% {
+    transform: scaleY(1);
+  }
+  85% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes lesson-glyph-card {
+  0%,
+  10%,
+  100% {
+    transform: translate(0, 0);
+  }
+  28%,
+  55% {
+    transform: translate(-4px, -7px) rotate(-2deg);
+  }
+  72%,
+  85% {
+    transform: translate(5px, 0);
+  }
+}
+@keyframes lesson-glyph-mark {
+  0%,
+  25% {
+    stroke-dashoffset: 30;
+  }
+  45%,
+  90% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 30;
+  }
+}
+
+.lesson-hollow-face {
+  transform-origin: 93px 67px;
+  animation: lesson-hollow-read 6s ease-in-out infinite;
+}
+.lesson-hollow-paw {
+  transform-origin: 157px 108px;
+  animation: lesson-hollow-turn 6s ease-in-out infinite;
+}
+.lesson-hollow-leaf {
+  transform-origin: 122px 134px;
+  animation: lesson-hollow-page 6s ease-in-out infinite;
+}
+.lesson-hollow-eyes {
+  transform-origin: 89px 65px;
+  animation: lesson-hollow-blink 6s linear infinite;
+}
+@keyframes lesson-hollow-read {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  18%,
+  45% {
+    transform: translate(1px, 3px) rotate(4deg);
+  }
+  68%,
+  80% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes lesson-hollow-turn {
+  0%,
+  42%,
+  100% {
+    transform: rotate(0);
+  }
+  58%,
+  68% {
+    transform: translate(-3px, -2px) rotate(11deg);
+  }
+  83% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes lesson-hollow-page {
+  0%,
+  42%,
+  92%,
+  100% {
+    transform: skewY(0) scaleX(1);
+  }
+  58% {
+    transform: skewY(-24deg) scaleX(0.48);
+  }
+  70% {
+    transform: skewY(-30deg) scaleX(0.18);
+  }
+  82% {
+    transform: skewY(-4deg) scaleX(1);
+  }
+}
+@keyframes lesson-hollow-blink {
+  0%,
+  29%,
+  33%,
+  100% {
+    transform: scaleY(1);
+  }
+  31% {
+    transform: scaleY(0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-preparing-scene * {
+    animation: none;
+  }
+}
+.sound-preparation-summary > .sound-preparing-mascot {
+  flex: 0 0 76px;
+  margin: -5px 0;
+}
+
+.sound-library-item--failed {
+  background: var(--color-surface);
+  cursor: default;
+}
+.sound-library-item--failed:active {
+  background: var(--color-surface);
+}
+.sound-library-failure-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 51px;
+  height: 58px;
+  border-radius: 14px;
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+}
+.sound-library-failure-label {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.sound-stop-preparation {
+  color: var(--color-text-secondary);
+  min-height: 44px;
+  padding: 10px 8px;
+}
+.sound-stop-preparation[data-pressed="true"] {
+  background: var(--color-surface);
+}
+.sound-stop-preparation:disabled {
+  opacity: 0.6;
+}
+
+/* Reservation preparation uses the same companion as instant preparation;
+   appointment controls belong in its details, outside the home focal area. */
+.sound-classroom-scroll--preparing {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 4px 2px 8px;
+}
+.sound-preparing.sound-preparing--reservation {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  justify-items: center;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 8px 0;
+  border: 0;
+  border-radius: 0;
+  text-align: center;
+}
+.sound-preparing--reservation .sound-course-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+}
+.sound-preparing--reservation .sound-preparing-mascot {
+  width: 100%;
+  max-width: 360px;
+  height: 100%;
+  max-height: 280px;
+  min-height: 0;
+  margin: 0;
+  align-self: center;
+}
+.sound-preparing-status {
+  font-size: 16px;
+  font-weight: 600;
+}
+.sound-preparing--reservation .sound-description {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.sound-preparing--reservation .sound-preparing-details {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+.sound-preparing-details[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+@media (max-height: 640px) {
+  .sound-preparing--reservation .sound-description {
+    display: none;
+  }
+  .sound-preparing.sound-preparing--reservation {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: 6px;
+    padding-top: 0;
+  }
+  .sound-preparing--reservation .sound-course-title {
+    font-size: 18px;
+  }
+}

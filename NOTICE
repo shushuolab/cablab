@@ -1,0 +1,31 @@
+CabLab Community Edition
+Copyright (C) 2026 CabLab contributors
+
+CabLab's original source code is licensed under the GNU Affero General Public
+License, version 3 only (SPDX: AGPL-3.0-only). See LICENSE for the full terms.
+You may use, modify and redistribute it under that license. It is provided
+WITHOUT ANY WARRANTY, including merchantability or fitness for a particular
+purpose, to the extent permitted by law.
+
+Source repository: https://github.com/shushuolab/cablab
+
+Third-party software and fonts retain their own copyrights and licenses.
+This notice does not relicense those components. In particular:
+
+- backend/app/assets/INK-LICENSES.txt contains the MIT notices for the bundled
+  drawing libraries used by lesson-ink.js.
+- backend/app/assets/HANDWRITING-LICENSE.txt contains the SIL Open Font License
+  and attribution for the bundled handwriting font.
+- PyMuPDF and MuPDF are used under their GNU AGPLv3 terms.
+- PyAutoTrace is licensed under GPL-2.0-or-later; the GPLv3 option is used when
+  combining it with the AGPLv3 application. Its upstream components retain
+  their respective licenses.
+- CairoSVG retains its LGPL-3.0-or-later license.
+- licenses/GPL-3.0.txt supplies the GPLv3 text for the GPLv3 option above.
+- licenses/remark-math-MIT.txt preserves the shared MIT license omitted from
+  the remark-math 6.0.0 and rehype-katex 7.0.1 npm packages. It was obtained
+  from https://github.com/remarkjs/remark-math at both matching package tags.
+
+Web and Android builds include generated third-party notices in legal/.
+Backend images include installed Python dependency notices in /app/legal/.
+System package notices remain available under /usr/share/doc/ in the image.

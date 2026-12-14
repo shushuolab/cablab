@@ -1,0 +1,203 @@
+/* Shared mobile date-range picker. Keep feature-specific rules out of this file. */
+.ui-date-picker button {
+  font: inherit;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.ui-date-picker button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  z-index: 1;
+}
+.ui-date-picker button[data-pointer-focus="true"]:focus {
+  outline: none;
+}
+.ui-date-presets {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+  scrollbar-width: none;
+}
+.ui-date-presets button,
+.ui-date-months button {
+  min-height: 40px;
+  padding: 8px 4px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.ui-date-presets button[aria-pressed="true"],
+.ui-date-months button[aria-pressed="true"] {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+}
+.ui-date-range-fields {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ui-date-range-fields > span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.ui-date-range-fields button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  text-align: left;
+}
+.ui-date-range-fields button[aria-pressed="true"] {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-surface);
+}
+.ui-date-range-fields small {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+.ui-date-range-fields strong {
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.ui-date-calendar {
+  margin-top: 12px;
+}
+.ui-date-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ui-date-arrow,
+.ui-date-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text);
+}
+.ui-date-picker .ui-date-heading {
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ui-date-heading svg {
+  transform: rotate(90deg);
+}
+.ui-date-heading[aria-expanded="true"] svg {
+  transform: rotate(-90deg);
+}
+.ui-date-arrow {
+  width: 44px;
+}
+.ui-date-weekdays,
+.ui-date-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.ui-date-weekdays span {
+  padding: 8px 0;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  text-align: center;
+}
+.ui-date-day,
+.ui-date-days > span {
+  min-width: 0;
+  min-height: 40px;
+}
+.ui-date-picker .ui-date-day {
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ui-date-day > span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+}
+.ui-date-day[aria-current="date"] > span {
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-dark);
+}
+.ui-date-day.is-start,
+.ui-date-day.is-end,
+.ui-date-day.is-between {
+  background: var(--color-primary-surface);
+}
+.ui-date-day.is-start {
+  border-radius: 20px 0 0 20px;
+}
+.ui-date-day.is-end {
+  border-radius: 0 20px 20px 0;
+}
+.ui-date-day.is-start.is-end,
+.ui-date-day.is-single {
+  border-radius: 20px;
+}
+.ui-date-day.is-start > span,
+.ui-date-day.is-end > span {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+.ui-date-months {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 0;
+}
+.ui-date-months button {
+  min-height: 50px;
+}
+.ui-date-hint {
+  min-height: 20px;
+  margin-top: 8px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  text-align: center;
+}
+.ui-date-confirm {
+  width: 100%;
+  min-height: 46px;
+}
+.ui-date-picker button[data-pressed="true"] {
+  background: var(--color-primary-tint);
+}
+.ui-date-picker button:disabled {
+  cursor: default;
+}
+
+.ui-date-presets button {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  touch-action: pan-x;
+}
+.ui-date-presets::-webkit-scrollbar {
+  display: none;
+}

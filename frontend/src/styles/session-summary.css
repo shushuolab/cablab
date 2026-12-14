@@ -1,0 +1,292 @@
+.app-layout.immersive.summary-layout {
+  background: var(--color-bg);
+}
+.session-summary-page {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--safe-top) - var(--lesson-capsule-space, 0px));
+  padding: 18px 20px calc(20px + var(--safe-bottom));
+}
+.session-summary-page button {
+  font-family: inherit;
+}
+.session-summary-page button:focus-visible,
+.ss-help-sheet button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.ss-overview {
+  margin: 4px 0 20px;
+}
+.ss-eyebrow {
+  margin: 0 0 8px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.ss-headline {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.5px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.ss-headline-phrase {
+  display: inline-block;
+  max-width: 100%;
+}
+.ss-evaluation {
+  margin-top: 18px;
+  padding-left: 12px;
+  border-left: 3px solid var(--color-primary);
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.ss-evaluation p {
+  margin: 0;
+}
+.ss-evaluation .ss-ai-label {
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--color-primary);
+}
+.ss-evaluation .md-content {
+  font-size: 14px;
+}
+.ss-evaluation .md-content > * + * {
+  margin-top: 10px;
+}
+.ss-evaluation .md-content :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.ss-evaluation .md-content :is(ul, ol) {
+  padding-left: 20px;
+}
+.ss-ai-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.ss-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 16px 12px;
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+.ss-stat {
+  min-width: 0;
+  padding: 0 12px;
+}
+.ss-stat:first-child {
+  padding-left: 0;
+}
+.ss-stat + .ss-stat {
+  border-left: 1px solid var(--color-border);
+}
+.ss-stat-value {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.6px;
+  overflow-wrap: anywhere;
+}
+.ss-stat-value small {
+  display: inline-block;
+  margin-left: 3px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ss-stat-label {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.ss-answer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-bottom: 8px;
+}
+.ss-retest {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.ss-retest strong {
+  color: var(--color-text);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.ss-help-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+.ss-unanswered {
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+}
+.ss-text-button,
+.ss-lesson-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 4px;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+.ss-recommendation {
+  margin-bottom: 22px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--color-primary-surface);
+  overflow-wrap: anywhere;
+}
+.ss-recommendation h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ss-recommendation p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.ss-lesson-link {
+  justify-content: flex-start;
+  margin: 7px 0 0 -4px;
+  font-size: 13px;
+}
+.ss-lesson-link:first-child {
+  margin-top: 0;
+}
+.ss-lesson-link > .sound-motif {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  overflow: visible;
+}
+.ss-lesson-link .sound-wave {
+  flex-shrink: 0;
+  transform: scale(0.3);
+  background: transparent;
+}
+.ss-recommendation .ss-lesson-note {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.ss-footer {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.ss-goal-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  cursor: pointer;
+}
+.ss-goal-link svg {
+  color: var(--color-text-secondary);
+}
+.ss-primary {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-size: 15px;
+  font-weight: 600;
+}
+.ss-primary:disabled {
+  opacity: 0.55;
+}
+.session-summary-page button[data-pressed="true"]:not(:disabled) {
+  background: var(--color-primary-surface);
+}
+.session-summary-page .ss-primary[data-pressed="true"]:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+.session-summary-page .ss-lesson-link[data-pressed="true"]:not(:disabled) {
+  background: var(--color-primary-tint);
+}
+.ss-help-sheet .ui-sheet-body p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.ss-skeleton {
+  display: block;
+  border-radius: 6px;
+  background: var(--color-border);
+  animation: summary-pulse 1.2s ease-in-out infinite;
+}
+.ss-heading-skeleton {
+  display: grid;
+  gap: 10px;
+  padding: 5px 0;
+}
+.ss-heading-skeleton .ss-skeleton {
+  height: 25px;
+  max-width: 85%;
+}
+.ss-heading-skeleton .ss-skeleton:last-child {
+  max-width: 60%;
+}
+.ss-stat-skeleton {
+  width: 52px;
+  max-width: 100%;
+  height: 30px;
+}
+.ss-label-skeleton {
+  width: 48px;
+  max-width: 100%;
+  height: 12px;
+  margin-top: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-skeleton {
+    animation: none;
+  }
+}

@@ -1,0 +1,103 @@
+/*
+ * About page: identity hero + grouped info rows + legal footer.
+ * Rows reuse the settings-row primitives for a consistent list look.
+ */
+
+.about {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(
+    100dvh - 56px - var(--safe-top) - var(--safe-bottom) - var(--lesson-capsule-space, 0px)
+  );
+}
+
+.about-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0 28px;
+}
+
+.about-logo {
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  box-shadow: 0 10px 28px rgba(79, 70, 229, 0.25);
+}
+
+.about-name {
+  margin-top: 14px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.about-version {
+  margin-top: 8px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.about-footer {
+  margin-top: auto;
+  padding: 24px 0 8px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--color-text-secondary);
+}
+
+.about a.settings-row {
+  text-decoration: none;
+}
+
+.about .settings-row[data-pressed="true"] {
+  background: var(--color-primary-tint);
+}
+
+.about .settings-row:focus-visible,
+.open-source a:focus-visible,
+.open-source summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.open-source {
+  padding-bottom: calc(24px + var(--safe-bottom));
+}
+
+.open-source-intro {
+  padding-block: 16px;
+}
+
+.open-source-intro p {
+  margin-block: 8px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.open-source-intro a {
+  display: inline-block;
+  padding-block: 8px;
+  color: var(--color-primary);
+}
+
+.open-source-document summary {
+  padding-block: 16px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.open-source-document summary:active {
+  color: var(--color-primary);
+}
+
+.open-source-document pre {
+  padding-bottom: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12px/1.7 var(--font-mono);
+  color: var(--color-text-secondary);
+}

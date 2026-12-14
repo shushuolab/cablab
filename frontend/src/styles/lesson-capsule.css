@@ -1,0 +1,206 @@
+/* 固定在导航上方；底部空间由 Layout 统一预留。 */
+.lesson-capsule {
+  position: fixed;
+  z-index: 101;
+  bottom: calc(56px + var(--safe-bottom) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  width: calc(100% - 24px);
+  max-width: 456px;
+  height: 64px;
+  padding: 4px 8px 4px 6px;
+  border: 1px solid var(--color-primary-tint);
+  border-radius: 32px;
+  background: var(--color-bg);
+  box-shadow: 0 4px 20px rgb(30 41 59 / 10%);
+}
+.immersive .lesson-capsule {
+  bottom: calc(var(--safe-bottom) + 8px);
+}
+.lesson-capsule-open {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 0;
+  border: 0;
+  border-radius: 27px 12px 12px 27px;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.lesson-capsule-open[data-pressed="true"],
+.lesson-capsule-open:focus-visible:active {
+  background: var(--color-surface);
+}
+.lesson-capsule-mascot {
+  position: relative;
+  flex: 0 0 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-primary-surface);
+}
+.lesson-capsule-mascot .home-mascot-shadow {
+  display: none;
+}
+.lesson-capsule-mascot .home-mascot-svg,
+.lesson-capsule-headphones {
+  position: absolute;
+  inset: 3px;
+  width: 44px;
+  height: 44px;
+}
+.lesson-capsule-mascot .home-mascot-svg,
+.lesson-capsule-mascot .home-mascot-svg * {
+  animation: none;
+  transform: none;
+}
+.lesson-capsule-headphones {
+  overflow: visible;
+  color: var(--color-primary-dark);
+}
+.headphones-band {
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.headphones-highlight {
+  stroke: var(--color-primary-light);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.headphones-ear {
+  fill: var(--color-primary-dark);
+  stroke: var(--color-primary-tint);
+  stroke-width: 1.2;
+}
+.lesson-capsule-mascot[data-mascot="fold"] .lesson-capsule-headphones {
+  transform: translate(1px, 5px) rotate(10deg) scale(0.9);
+}
+.lesson-capsule-mascot[data-mascot="hollow"] .lesson-capsule-headphones {
+  transform: translate(-5px, 2px) rotate(-16deg) scale(0.72);
+}
+.lesson-capsule-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  gap: 3px;
+}
+.lesson-capsule-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.lesson-capsule-state {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.lesson-capsule-wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+  color: var(--color-primary);
+}
+.lesson-capsule-wave i {
+  width: 2px;
+  height: 7px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.lesson-capsule-wave i:nth-child(2) {
+  height: 11px;
+}
+.lesson-capsule[data-playing="true"] .lesson-capsule-wave i {
+  animation: capsule-wave 850ms ease-in-out infinite alternate;
+}
+.lesson-capsule-wave i:nth-child(2) {
+  animation-delay: -400ms;
+}
+.lesson-capsule-wave i:nth-child(3) {
+  animation-delay: -650ms;
+}
+.lesson-capsule-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.lesson-capsule-toggle[data-pressed="true"]:not(:disabled),
+.lesson-capsule-toggle:focus-visible:active:not(:disabled) {
+  background: var(--color-primary-tint);
+}
+.lesson-capsule-toggle:disabled {
+  cursor: default;
+}
+.lesson-capsule-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.lesson-capsule-close[data-pressed="true"],
+.lesson-capsule-close:focus-visible:active {
+  background: var(--color-surface);
+}
+.lesson-capsule-open:focus-visible,
+.lesson-capsule-toggle:focus-visible,
+.lesson-capsule-close:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.lesson-capsule-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-primary-tint);
+  border-top-color: var(--color-primary-dark);
+  border-radius: 50%;
+  animation: capsule-spin 800ms linear infinite;
+}
+@keyframes capsule-wave {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+@keyframes capsule-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-capsule *,
+  .lesson-capsule[data-playing="true"] .lesson-capsule-wave i {
+    animation: none;
+    transition: none;
+  }
+}

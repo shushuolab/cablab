@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CabLab 社区版</string>
+    <string name="title_activity_main">CabLab 社区版</string>
+    <string name="package_name">cn.cablab.community</string>
+    <string name="custom_url_scheme">cn.cablab.community</string>
+</resources>

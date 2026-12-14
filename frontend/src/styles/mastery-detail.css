@@ -1,0 +1,257 @@
+/* 知识点详情：曲线、近期记录与窄屏适配。 */
+.memory-sheet {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: min(94dvh, calc(100dvh - var(--safe-top) - 12px));
+  padding-bottom: calc(10px + var(--safe-bottom));
+}
+.memory-sheet .ms-sheet-handle {
+  flex: none;
+  margin-top: 8px;
+}
+.memory-sheet .ms-sheet-head {
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 10px 16px 0;
+}
+.memory-sheet .ms-sheet-titles {
+  flex: 1;
+  min-width: 0;
+}
+.memory-sheet .ms-sheet-close {
+  width: 44px;
+  height: 44px;
+}
+.memory-sheet .ms-sheet-title {
+  overflow-wrap: anywhere;
+}
+.memory-sheet .ms-sheet-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 16px 0;
+  overscroll-behavior-y: contain;
+}
+.memory-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 2px 10px;
+  gap: 12px;
+}
+.memory-eyebrow {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+.memory-number {
+  margin-top: 4px;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -2px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.memory-number small {
+  font-size: 19px;
+  font-weight: 500;
+  opacity: 0.7;
+  margin-left: 3px;
+  letter-spacing: 0;
+}
+.memory-summary-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.memory-stage {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0f766e;
+  border-radius: 20px;
+  background: rgba(13, 148, 136, 0.08);
+  padding: 5px 10px;
+}
+.memory-review-date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+.memory-review-date.is-overdue {
+  color: #c76d61;
+}
+.memory-curve {
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgba(20, 184, 166, 0.035), transparent 65%);
+  padding: 12px 12px 4px;
+}
+.memory-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.memory-section-head h4 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 650;
+}
+.memory-curve .memory-section-head {
+  padding: 0 4px;
+}
+.memory-section-head > span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.memory-curve-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px !important;
+}
+.memory-curve-legend::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  background: #0d9488;
+  opacity: 0.7;
+}
+.memory-curve-plot {
+  position: relative;
+  margin-top: 10px;
+}
+.memory-curve-plot > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.memory-grid {
+  stroke: var(--color-border);
+  stroke-dasharray: 2 5;
+}
+.memory-axis {
+  fill: var(--color-text-secondary);
+  font-size: 9px;
+  opacity: 0.65;
+}
+.memory-review-marker {
+  fill: #b38627;
+  font-size: 9px;
+}
+.memory-curve-placeholder {
+  position: absolute;
+  inset: 35% 0 auto;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.memory-history {
+  margin-top: 16px;
+}
+.memory-history-count {
+  font-size: 10px !important;
+  white-space: nowrap;
+}
+.memory-attempts {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.memory-attempts::-webkit-scrollbar {
+  display: none;
+}
+.memory-attempts:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.memory-attempt {
+  position: relative;
+  flex: 1 0 28px;
+  min-width: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.memory-attempt:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  top: 14px;
+  left: calc(50% + 18px);
+  width: calc(100% - 28px);
+  background: var(--color-border);
+}
+.memory-attempt-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+.memory-attempt-dot.is-correct {
+  background: rgba(13, 148, 136, 0.1);
+  color: #0d9488;
+}
+.memory-attempt-dot.is-wrong {
+  background: rgba(211, 109, 109, 0.1);
+  color: #c76d61;
+}
+.memory-attempt-dot.is-practice {
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+.memory-attempt > small {
+  color: var(--color-text-secondary);
+  font-size: 9px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.memory-sheet .ms-sheet-actions {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 8px 16px 0;
+  gap: 8px;
+}
+@media (max-height: 700px) {
+  .memory-sheet {
+    max-height: min(98dvh, calc(100dvh - var(--safe-top) - 8px));
+    padding-bottom: calc(8px + var(--safe-bottom));
+  }
+  .memory-sheet .ms-sheet-head {
+    padding-top: 8px;
+  }
+  .memory-summary {
+    padding-bottom: 6px;
+  }
+  .memory-curve {
+    padding: 8px 10px 2px;
+  }
+  .memory-curve-plot {
+    margin-top: 6px;
+  }
+  .memory-history {
+    margin-top: 10px;
+  }
+  .memory-sheet .ms-sheet-actions {
+    padding-top: 6px;
+    gap: 6px;
+  }
+  .memory-sheet .ms-sheet-btn {
+    height: 44px;
+  }
+}

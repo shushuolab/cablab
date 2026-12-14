@@ -1,0 +1,424 @@
+/* ---- History page ---- */
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-body {
+  position: relative;
+}
+
+.history-kp {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.history-domain {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.history-type {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+/* History detail (expanded) */
+
+.history-detail {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.history-question-full {
+  margin-bottom: 12px;
+}
+
+.history-question-full p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.history-option {
+  padding: 4px 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.option-label {
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.history-answer-section {
+  margin-bottom: 12px;
+}
+
+.answer-row {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+.answer-label {
+  color: var(--color-text-secondary);
+  min-width: 80px;
+}
+
+.answer-value {
+  font-weight: 500;
+}
+
+.answer-value.correct {
+  color: #22c55e;
+}
+
+.answer-value.incorrect {
+  color: #ef4444;
+}
+
+.history-explanation {
+  padding: 8px 12px;
+  background: var(--color-surface);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.bookmark-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  line-height: 0;
+  border-radius: 4px;
+}
+
+.bookmark-btn.active {
+  color: #f59e0b;
+}
+
+.bookmark-btn:active {
+  opacity: 0.6;
+}
+
+.history-detail-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.history-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.history-detail-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-detail-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.history-detail-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.history-detail-actions-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-date {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* ---- Load more ---- */
+
+.load-more-sentinel {
+  height: 20px;
+}
+
+.load-more-hint {
+  text-align: center;
+  padding: 16px 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+/* History and bookmarks share the app's current list language. */
+.history-v2 {
+  gap: 0;
+  padding-bottom: 28px;
+}
+.history-v2 .page-header {
+  margin-bottom: 20px;
+}
+.history-scope {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+  border-radius: 12px;
+  font-size: 12px;
+}
+.history-controls {
+  margin-bottom: 8px;
+}
+.history-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+.history-search:focus-within {
+  border-color: var(--color-primary-border);
+}
+.history-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.history-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.history-search input::placeholder {
+  color: var(--color-text-secondary);
+}
+.history-icon-button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+.history-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.history-filter-tabs button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 13px;
+}
+.history-filter-tabs button[aria-pressed="true"] {
+  color: var(--color-primary-dark);
+  background: var(--color-primary-surface);
+  border-color: var(--color-primary-border);
+  font-weight: 600;
+}
+.history-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 52px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.history-date-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 12px;
+}
+.history-date-trigger.is-active {
+  color: var(--color-primary);
+}
+.history-group + .history-group {
+  margin-top: 24px;
+}
+.history-v2 .history-group-label {
+  margin: 6px 0 12px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.history-records {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.history-record {
+  position: relative;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-bg);
+}
+.history-record-main {
+  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+  padding: 16px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+}
+.history-record-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 24px;
+  padding-right: 34px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+.history-result {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+.history-result--ai_correct,
+.history-result--user_correct {
+  background: color-mix(in srgb, var(--color-success) 9%, var(--color-bg));
+  color: var(--color-success-deep);
+}
+.history-result--ai_incorrect {
+  background: color-mix(in srgb, var(--color-danger) 7%, var(--color-bg));
+  color: var(--color-danger-deep);
+}
+.history-record-question {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.history-record-source {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.history-record-source > span {
+  opacity: 0.8;
+}
+.history-record-time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+.history-record-bookmark {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+.history-record-bookmark.is-saved {
+  color: var(--color-warning);
+}
+.history-record-bookmark:disabled {
+  opacity: 0.5;
+}
+.history-v2--bookmarks .history-record-question {
+  order: -1;
+  padding-right: 28px;
+}
+.history-v2--bookmarks .history-record-top {
+  gap: 8px;
+}
+.history-tail {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.history-v2 button {
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.history-v2 button[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.history-v2 button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.history-v2 button[data-pointer-focus="true"]:focus {
+  outline: none;
+}

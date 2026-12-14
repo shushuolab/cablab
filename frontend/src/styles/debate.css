@@ -1,0 +1,2110 @@
+/* 辩论独立画面与动作；不修改通用输入框或通用弹层的视觉。 */
+.app-layout.debate-layout {
+  background: var(--color-bg);
+}
+.debate-page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px calc(16px + var(--safe-bottom));
+  min-height: calc(100dvh - var(--safe-top));
+}
+.debate-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  margin: 0 -6px 12px;
+}
+.debate-header > button:first-child {
+  justify-self: start;
+}
+.debate-header > button:last-child {
+  justify-self: end;
+}
+.debate-library-entry {
+  min-height: 44px;
+  padding: 8px 4px;
+  font-size: 14px;
+}
+.debate-header h1 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.debate-header .ui-icon-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.debate-help {
+  font-size: 16px;
+  font-weight: 600;
+}
+.debate-goal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 5px 9px;
+  margin-bottom: 14px;
+  border-radius: 9px;
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.debate-primary,
+.debate-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 24px;
+  font: inherit;
+  font-weight: 650;
+  font-size: 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background 0.16s,
+    transform 0.16s;
+}
+.debate-primary {
+  color: white;
+  background: var(--gradient-brand);
+  border: 1px solid transparent;
+}
+.debate-secondary {
+  color: var(--color-primary-dark);
+  background: var(--color-bg);
+  border: 1px solid var(--color-primary-light);
+}
+.debate-primary[data-pressed="true"],
+.debate-secondary[data-pressed="true"] {
+  transform: scale(0.98);
+  filter: brightness(0.96);
+}
+.debate-primary:disabled,
+.debate-secondary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.debate-text-button {
+  display: block;
+  min-height: 44px;
+  margin: 3px auto;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--color-primary-dark);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.debate-text-button[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.debate-section-title {
+  font-size: 17px;
+  margin: 18px 0 12px;
+}
+.debate-meta {
+  margin: 16px 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  text-align: center;
+}
+.debate-error {
+  padding: 12px;
+  margin: 8px 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--color-primary-border);
+  background: var(--color-primary-surface);
+  font-size: 13px;
+}
+.debate-error button {
+  display: block;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary-dark);
+  font: inherit;
+  font-weight: 650;
+  padding: 8px 6px;
+  cursor: pointer;
+}
+.debate-empty {
+  padding: 32px 8px;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+.debate-empty h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+  color: var(--color-text);
+}
+.debate-empty .debate-primary {
+  margin-top: 24px;
+}
+
+/* 所有形象使用原始 SVG，动作只作用于自身图层。 */
+.debate-mascot {
+  display: inline-block;
+  position: relative;
+  width: 100px;
+  height: 104px;
+  flex-shrink: 0;
+}
+.debate-mascot-facing {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.debate-mascot[data-facing="left"] > .debate-mascot-facing {
+  transform: scaleX(-1);
+}
+.debate-mascot-art {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.debate-mascot .home-mascot-svg {
+  display: block;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 2px #28203c18);
+  animation: none;
+}
+/* 负形小兽原图朝左，先将图稿归一为朝右，再由外层控制站位朝向；声波仍跟随外层。 */
+.debate-mascot[data-mascot="hollow"] .home-mascot-svg {
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+.debate-mascot .home-mascot-shadow {
+  position: absolute;
+  width: 68%;
+  height: 8%;
+  left: 16%;
+  bottom: -1%;
+  border-radius: 50%;
+  background: #30253912;
+  filter: blur(2px);
+  animation: none;
+}
+.debate-mascot svg * {
+  animation: none;
+}
+.debate-mascot .home-mascot-eyes {
+  animation: debate-blink 6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.debate-mascot[data-motion="idle"] .debate-mascot-art {
+  animation: debate-idle 4s ease-in-out infinite;
+}
+.debate-mascot[data-motion="thinking"] .debate-mascot-art {
+  animation: debate-think 2.8s ease-in-out infinite;
+}
+.debate-mascot[data-motion="thinking"] .home-mascot-glyph-brow {
+  transform: rotate(-12deg);
+  transform-origin: 32px 10px;
+}
+.debate-mascot[data-motion="thinking"] .home-mascot-fold-ear {
+  transform: rotate(-13deg);
+}
+.debate-mascot[data-motion="thinking"] .home-mascot-hollow-face {
+  transform: translate(1px, -1px);
+}
+.debate-mascot[data-motion="speaking"] .debate-mascot-art {
+  animation: debate-speak 0.65s ease-in-out 3;
+}
+.debate-mascot[data-motion="speaking"] .home-mascot-glyph-left {
+  animation: debate-bracket 0.65s ease-in-out 3;
+}
+.debate-mascot[data-motion="speaking"] .home-mascot-fold-ear {
+  animation: debate-ear 0.65s ease-in-out 3;
+}
+.debate-mascot[data-motion="speaking"] .home-mascot-hollow-body {
+  animation: debate-hollow 0.65s ease-in-out 3;
+}
+.debate-mascot[data-motion="win"] .debate-mascot-art {
+  animation: debate-win 1s ease-in-out 2;
+}
+.debate-mascot[data-motion="win"] .home-mascot-glyph-brow {
+  transform: rotate(-16deg) translateY(-2px);
+  transform-origin: center;
+}
+.debate-mascot[data-motion="win"] .home-mascot-fold-ear {
+  transform: rotate(10deg);
+}
+.debate-mascot[data-motion="lose"] .debate-mascot-art {
+  transform: translateY(4px) rotate(5deg);
+}
+.debate-sound {
+  position: absolute;
+  right: -10px;
+  top: 27%;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.debate-sound i {
+  width: 3px;
+  height: 7px;
+  border-radius: 3px;
+  background: var(--color-primary);
+  opacity: 0;
+  animation: debate-wave 0.65s ease 3;
+}
+.debate-sound i:nth-child(2) {
+  height: 12px;
+  animation-delay: 0.08s;
+}
+.debate-sound i:nth-child(3) {
+  height: 18px;
+  animation-delay: 0.16s;
+}
+.debate-celebrate {
+  position: absolute;
+  top: 5px;
+  right: -6px;
+}
+.debate-celebrate i {
+  position: absolute;
+  width: 4px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--color-primary-light);
+  transform: rotate(30deg);
+}
+.debate-celebrate i:nth-child(2) {
+  transform: translate(10px, 8px) rotate(65deg);
+}
+.debate-celebrate i:nth-child(3) {
+  transform: translate(5px, 23px) rotate(100deg);
+}
+@keyframes debate-idle {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes debate-think {
+  50% {
+    transform: rotate(-5deg) translateY(-2px);
+  }
+}
+@keyframes debate-speak {
+  50% {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+}
+@keyframes debate-bracket {
+  50% {
+    transform: translateX(-1.5px) rotate(-2deg);
+  }
+}
+@keyframes debate-ear {
+  50% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes debate-hollow {
+  50% {
+    transform: scale(1.03, 0.96);
+  }
+}
+@keyframes debate-wave {
+  25%,
+  65% {
+    opacity: 0.85;
+  }
+}
+@keyframes debate-win {
+  35% {
+    transform: translateY(-10px) rotate(-5deg);
+  }
+  65% {
+    transform: translateY(-2px) rotate(3deg);
+  }
+}
+@keyframes debate-blink {
+  0%,
+  43%,
+  47%,
+  100% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(0.12);
+  }
+}
+.debate-scale {
+  width: 112px;
+  height: 100px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.debate-scale-beam {
+  transform-origin: 80px 32px;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.debate-scale-pan {
+  transform-origin: 0 0;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* 选边与交锋舞台共用角色布局，背景为两张静态资产。 */
+.debate-stage {
+  position: relative;
+  height: 218px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: url("/images/debate/debate-room-v2.png") center / cover;
+}
+.debate-stage::after {
+  content: "";
+  position: absolute;
+  inset: 65% 0 0;
+  background: linear-gradient(transparent, #fffefbba);
+  pointer-events: none;
+}
+.debate-stage--choosing {
+  height: 256px;
+  background-image: url("/images/debate/selection-room.png");
+  background-position: center;
+}
+.debate-topic-overlay {
+  position: relative;
+  z-index: 1;
+  padding: 14px 14px 0;
+  max-width: 100%;
+}
+.debate-topic-label {
+  display: inline-block;
+  border-radius: 7px;
+  padding: 3px 7px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: white;
+  background: var(--color-primary);
+}
+.debate-topic-overlay h2 {
+  max-width: 94%;
+  font-size: 20px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.debate-topic-overlay p {
+  max-width: 94%;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 5px;
+  color: #475569;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.debate-stage-actors {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  right: 12px;
+  bottom: 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2px;
+}
+.debate-actor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 95px;
+}
+.debate-actor .debate-mascot {
+  width: 88px;
+  height: 92px;
+}
+.debate-actor > span:last-child:not(.debate-mascot) {
+  max-width: 120px;
+  white-space: nowrap;
+  padding: 2px 9px;
+  border-radius: 20px;
+  background: #eef2fff2;
+  color: var(--color-primary-dark);
+  font-size: 11px;
+}
+.debate-stage-actors > .debate-scale {
+  width: clamp(88px, 28vw, 126px);
+  height: 104px;
+  margin-bottom: 12px;
+}
+.debate-stage--choosing .debate-stage-actors {
+  bottom: 20px;
+  left: 18px;
+  right: 18px;
+}
+.debate-stage--choosing .debate-scale {
+  width: 80px;
+  height: 78px;
+  margin-bottom: -3px;
+}
+.debate-stage--choosing .debate-actor .debate-mascot {
+  width: 88px;
+  height: 92px;
+}
+.debate-scale-label {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  background: transparent;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  z-index: 1;
+  min-width: 84px;
+  min-height: 44px;
+  border: 0;
+  color: color-mix(in srgb, var(--color-text-secondary) 70%, var(--color-primary-dark));
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.debate-scale-label-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-color: color-mix(in srgb, var(--color-primary-light) 10%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary-light) 14%, transparent);
+  line-height: 16px;
+}
+.debate-scale-label-chevron {
+  flex-shrink: 0;
+  transform: rotate(90deg);
+}
+.debate-scale-label[data-pressed="true"] .debate-scale-label-content {
+  background: color-mix(in srgb, var(--color-primary-light) 24%, transparent);
+  color: var(--color-primary-dark);
+}
+.debate-scale-label:focus-visible,
+.debate-level:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.debate-balance-status {
+  position: absolute;
+  z-index: 2;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 14px;
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.debate-sides {
+  display: grid;
+  gap: 10px;
+}
+.debate-level-control {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+.debate-level-control h2 {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.debate-levels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex: 1;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 12px;
+  background: var(--color-primary-surface);
+}
+.debate-level {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.debate-level[aria-pressed="true"] {
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary-border);
+  background: var(--color-bg);
+  font-weight: 650;
+}
+.debate-level[data-pressed="true"] {
+  background: var(--color-primary-tint);
+}
+.debate-context-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 5px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.debate-context-button[data-pressed="true"] {
+  color: var(--color-primary-dark);
+}
+.debate-context-button + .debate-section-title {
+  margin-top: 8px;
+}
+.debate-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 12px;
+  text-align: left;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg);
+  cursor: pointer;
+  font: inherit;
+}
+.debate-side > b {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 15px;
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+}
+.debate-side > span:nth-child(2) {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 550;
+}
+.debate-side[aria-pressed="true"],
+.debate-target[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary-surface);
+}
+.debate-side[data-pressed="true"],
+.debate-target[data-pressed="true"] {
+  background: var(--color-primary-tint);
+}
+.debate-radio {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--color-primary-border);
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+[aria-pressed="true"] > .debate-radio {
+  border-color: var(--color-primary);
+}
+.debate-radio i {
+  width: 12px;
+  height: 12px;
+  background: var(--color-primary);
+  border-radius: 50%;
+}
+
+/* 出题准备：阶段反馈来自服务端，不伪造百分比。 */
+.debate-preparing-scene {
+  position: relative;
+  height: clamp(180px, 28dvh, 250px);
+  border-radius: 16px;
+  background: url("/images/debate/selection-room.png") center / cover;
+  overflow: hidden;
+}
+.debate-preparing-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.debate-preparing h2 {
+  text-align: center;
+  margin: 20px 0 6px;
+  font-size: 24px;
+}
+
+/* 出题动作不是通用悬浮：角色翻书构思、持镜检索、核对卡片各有独立编排。 */
+.debate-preparing-art
+  :is(
+    .debate-prep-character,
+    .debate-prep-glyph-left,
+    .debate-prep-glyph-right,
+    .debate-prep-brow,
+    .debate-prep-ear,
+    .debate-prep-tail,
+    .debate-prep-face,
+    .debate-prep-hollow-body,
+    .debate-prep-eyes
+  ) {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.debate-preparing-art .debate-prep-eyes {
+  transform-origin: center;
+  animation: debate-prep-blink 7s ease-in-out infinite;
+}
+.debate-preparing-art .debate-prep-gaze {
+  animation: debate-prep-read-gaze 7s ease-in-out infinite;
+}
+[data-phase="designing"] .debate-prep-character {
+  animation: debate-prep-read-pose 7s ease-in-out infinite;
+}
+[data-phase="designing"] .debate-prep-brow {
+  animation: debate-prep-consider 7s ease-in-out infinite;
+}
+[data-phase="designing"] .debate-prep-glyph-right {
+  animation: debate-prep-open-bracket 7s ease-in-out infinite;
+}
+[data-phase="designing"] .debate-prep-ear {
+  animation: debate-prep-ear-listen 7s ease-in-out infinite;
+}
+[data-phase="designing"] .debate-prep-tail {
+  animation: debate-prep-tail-balance 7s ease-in-out infinite;
+}
+[data-phase="designing"] .debate-prep-hollow-body {
+  animation: debate-prep-hollow-read 7s ease-in-out infinite;
+}
+.debate-prep-page {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: debate-prep-turn-page 7s ease-in-out infinite;
+}
+.debate-prep-idea {
+  animation: debate-prep-thought 7s ease-in-out infinite;
+}
+[data-phase="researching"] .debate-prep-character {
+  animation: debate-prep-investigate 4.8s ease-in-out infinite;
+}
+[data-phase="researching"] .debate-prep-gaze {
+  animation: debate-prep-scan-gaze 4.8s ease-in-out infinite;
+}
+[data-phase="researching"] .debate-prep-brow {
+  transform: rotate(8deg) translateY(1px);
+}
+[data-phase="researching"] .debate-prep-face {
+  animation: debate-prep-face-follow 4.8s ease-in-out infinite;
+}
+[data-phase="researching"] .debate-prep-ear {
+  animation: debate-prep-ear-search 4.8s ease-in-out infinite;
+}
+[data-phase="researching"] .debate-prep-hollow-body {
+  animation: debate-prep-hollow-search 4.8s ease-in-out infinite;
+}
+.debate-prep-lens {
+  animation: debate-prep-lens-scan 4.8s ease-in-out infinite;
+}
+.debate-prep-lens-glint {
+  animation: debate-prep-glint 4.8s ease-in-out infinite;
+}
+[data-phase="polishing"] .debate-prep-character {
+  animation: debate-prep-approve 4.6s ease-in-out infinite;
+}
+[data-phase="polishing"] .debate-prep-brow {
+  animation: debate-prep-approve-brow 4.6s ease-in-out infinite;
+}
+[data-phase="polishing"] .debate-prep-ear {
+  animation: debate-prep-ear-approve 4.6s ease-in-out infinite;
+}
+.debate-prep-check-note {
+  animation: debate-prep-note-lift 4.6s ease-in-out infinite;
+}
+.debate-prep-check {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: debate-prep-check-draw 4.6s ease-in-out infinite;
+}
+@keyframes debate-prep-read-pose {
+  0%,
+  12%,
+  100% {
+    transform: rotate(0);
+  }
+  25%,
+  48% {
+    transform: rotate(4deg) translateX(1px);
+  }
+  67%,
+  80% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes debate-prep-consider {
+  0%,
+  10%,
+  100% {
+    transform: rotate(-11deg);
+  }
+  25%,
+  48% {
+    transform: rotate(5deg) translateY(1.5px);
+  }
+  65%,
+  80% {
+    transform: rotate(-18deg) translateY(-2px);
+  }
+}
+@keyframes debate-prep-open-bracket {
+  25%,
+  48% {
+    transform: rotate(3deg) translateX(1px);
+  }
+}
+@keyframes debate-prep-read-gaze {
+  0%,
+  12%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25%,
+  48% {
+    transform: translate(2px, 2px);
+  }
+  65%,
+  80% {
+    transform: translate(0, -1px);
+  }
+}
+@keyframes debate-prep-turn-page {
+  0%,
+  15%,
+  70%,
+  100% {
+    transform: scaleX(1) skewY(0);
+  }
+  25% {
+    transform: scaleX(0.15) skewY(-12deg);
+  }
+  40%,
+  48% {
+    transform: scaleX(-0.92) skewY(4deg);
+  }
+  57% {
+    transform: scaleX(-0.1) skewY(12deg);
+  }
+}
+@keyframes debate-prep-thought {
+  0%,
+  50%,
+  90%,
+  100% {
+    opacity: 0;
+  }
+  64%,
+  78% {
+    opacity: 0.85;
+  }
+}
+@keyframes debate-prep-ear-listen {
+  25%,
+  48% {
+    transform: rotate(14deg);
+  }
+  65%,
+  80% {
+    transform: rotate(-10deg);
+  }
+}
+@keyframes debate-prep-tail-balance {
+  25%,
+  48% {
+    transform: rotate(-9deg);
+  }
+  65%,
+  80% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes debate-prep-hollow-read {
+  25%,
+  48% {
+    transform: skewX(5deg) scaleY(0.94);
+  }
+  65%,
+  80% {
+    transform: scaleY(1.025);
+  }
+}
+@keyframes debate-prep-blink {
+  0%,
+  34%,
+  38%,
+  100% {
+    transform: scaleY(1);
+  }
+  36% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes debate-prep-investigate {
+  0%,
+  100% {
+    transform: rotate(3deg);
+  }
+  35%,
+  55% {
+    transform: rotate(8deg) translateX(2px);
+  }
+  78% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes debate-prep-scan-gaze {
+  0%,
+  100% {
+    transform: translate(1px, 1px);
+  }
+  35%,
+  55% {
+    transform: translate(3px, 2px);
+  }
+  78% {
+    transform: translate(1px, 3px);
+  }
+}
+@keyframes debate-prep-lens-scan {
+  0%,
+  100% {
+    transform: translate(-4px, 2px) rotate(-2deg);
+  }
+  35%,
+  55% {
+    transform: translate(12px, -5px) rotate(2deg);
+  }
+  78% {
+    transform: translate(4px, 3px);
+  }
+}
+@keyframes debate-prep-face-follow {
+  35%,
+  55% {
+    transform: rotate(5deg) translateY(1px);
+  }
+}
+@keyframes debate-prep-ear-search {
+  35%,
+  55% {
+    transform: rotate(19deg);
+  }
+  78% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes debate-prep-hollow-search {
+  35%,
+  55% {
+    transform: skewX(6deg) scale(1.035, 0.93);
+  }
+  78% {
+    transform: scaleY(0.97);
+  }
+}
+@keyframes debate-prep-glint {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  35%,
+  55% {
+    opacity: 0.8;
+  }
+}
+@keyframes debate-prep-approve {
+  20% {
+    transform: rotate(4deg) scaleY(0.97);
+  }
+  40%,
+  65% {
+    transform: rotate(-2deg) translateY(-1px);
+  }
+}
+@keyframes debate-prep-approve-brow {
+  20% {
+    transform: translateY(2px);
+  }
+  40%,
+  65% {
+    transform: rotate(-14deg) translateY(-2px);
+  }
+}
+@keyframes debate-prep-ear-approve {
+  20% {
+    transform: rotate(12deg);
+  }
+  40%,
+  65% {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes debate-prep-note-lift {
+  0%,
+  100% {
+    transform: translateY(3px);
+  }
+  25%,
+  72% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes debate-prep-check-draw {
+  0%,
+  28%,
+  100% {
+    stroke-dashoffset: 30;
+    opacity: 0;
+  }
+  48%,
+  78% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  90% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+.debate-preparing > p:not(.debate-meta) {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  text-align: center;
+}
+.debate-progress {
+  list-style: none;
+  padding: 16px 20px;
+  margin: 16px 0;
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+}
+.debate-progress li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-height: 52px;
+}
+.debate-progress li:last-child {
+  min-height: 28px;
+}
+.debate-progress li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 27px;
+  bottom: 4px;
+  left: 9px;
+  width: 1px;
+  background: var(--color-primary-border);
+}
+.debate-progress li > span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--color-primary-border);
+  border-radius: 50%;
+  margin-top: 3px;
+}
+.debate-progress strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.debate-progress small {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  margin-top: 2px;
+}
+.debate-progress [data-state="active"] > span {
+  border-color: var(--color-primary);
+}
+.debate-progress [data-state="active"] i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  animation: debate-pulse 1.6s ease infinite;
+}
+.debate-progress [data-state="done"] > span {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+@keyframes debate-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* 交锋时固定输入区，发言单独滚动。 */
+.debate-room {
+  height: calc(100dvh - var(--safe-top));
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--safe-bottom);
+}
+.debate-room .debate-header {
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+.debate-topic-heading {
+  text-align: center;
+  flex-shrink: 0;
+  padding: 4px 4px 12px;
+}
+.debate-topic-heading h2 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+.debate-topic-heading p {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  margin-top: 4px;
+}
+.debate-messages {
+  flex: 1;
+  min-height: 65px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 0 8px;
+}
+.debate-message {
+  display: flex;
+  gap: 9px;
+  border-radius: 13px;
+  padding: 10px;
+  margin: 7px 0;
+  background: var(--color-surface);
+}
+.debate-message--mine {
+  background: var(--color-primary-surface);
+}
+.debate-message > .debate-mascot {
+  width: 30px;
+  height: 32px;
+}
+.debate-message > .debate-mascot * {
+  animation: none;
+}
+.debate-message > div {
+  flex: 1;
+  min-width: 0;
+}
+.debate-message strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-primary-dark);
+  font-size: 11px;
+  font-weight: 600;
+}
+.debate-message strong small {
+  font-size: 10px;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+.debate-message p {
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.debate-composer {
+  flex-shrink: 0;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+.debate-turn-status {
+  font-size: 12px;
+  font-weight: 550;
+  min-height: 20px;
+}
+.debate-wait-dots {
+  margin-left: 8px;
+  color: var(--color-primary);
+  animation: debate-pulse 1.2s ease infinite;
+}
+.debate-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+.debate-tools button {
+  min-height: 36px;
+  padding: 6px 3px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font-size: 11px;
+  font-family: inherit;
+}
+.debate-tools .debate-assist {
+  border: 1px solid var(--color-primary-border);
+  padding: 5px 9px;
+  color: var(--color-primary-dark);
+  margin-right: auto;
+}
+.debate-tools button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.debate-tools button[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.debate-match-hint {
+  color: var(--color-primary-dark);
+  font-size: 11px;
+  margin: 4px 0;
+}
+.debate-rules {
+  font-size: 14px;
+  line-height: 1.8;
+  padding-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.debate-rules h3 {
+  margin: 18px 0 6px;
+  font-size: 15px;
+}
+.debate-rules h3:first-child {
+  margin-top: 0;
+}
+.debate-rules a {
+  display: block;
+  margin: 10px 0;
+  color: var(--color-primary-dark);
+}
+.debate-records .debate-message {
+  margin-bottom: 4px;
+}
+.debate-record-judgment {
+  margin: 6px 10px 22px 48px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+}
+.debate-record-judgment span {
+  display: block;
+}
+
+/* 复盘和目标选择。 */
+.debate-result-title {
+  text-align: center;
+  margin: 7px 0 14px;
+}
+.debate-result-title h2 {
+  font-size: 24px;
+  line-height: 1.5;
+}
+.debate-result-title p {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+.debate-result-title + .debate-stage {
+  height: 180px;
+}
+.debate-result-title + .debate-stage .debate-stage-actors {
+  bottom: 20px;
+}
+.debate-recap {
+  margin: 14px 0 20px;
+}
+.debate-recap section {
+  padding: 13px 14px;
+  margin: 10px 0;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+}
+.debate-recap h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+.debate-recap h3 svg {
+  width: 19px;
+  height: 19px;
+  color: var(--color-primary);
+}
+.debate-recap p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.debate-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.debate-related button {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  min-height: 36px;
+  font-size: 12px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--color-primary-dark);
+  background: var(--color-primary-surface);
+  cursor: pointer;
+}
+.debate-page > .debate-secondary {
+  margin-top: 10px;
+}
+.debate-entry-hero {
+  text-align: center;
+  padding: 0 0 8px;
+}
+.debate-entry-art {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  border-radius: 18px;
+  padding: 10px 12px;
+  background: url("/images/debate/debate-room-v2.png") center / cover;
+}
+.debate-entry-art .debate-mascot {
+  width: 80px;
+  height: 84px;
+}
+.debate-entry-art .debate-scale {
+  width: 94px;
+  height: 84px;
+}
+.debate-entry-hero h2 {
+  font-size: 21px;
+  margin: 18px 0 5px;
+}
+.debate-entry-hero p {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+.debate-targets {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.debate-target {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  padding: 13px;
+  border-radius: 13px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.debate-target > svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+.debate-target > span:nth-child(2) {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+.debate-target strong {
+  font-size: 14px;
+}
+.debate-target small {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+.debate-library .page-header {
+  margin-bottom: 16px;
+}
+.debate-library-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+.debate-library-tabs > button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.debate-library-tabs > button[aria-selected="true"] {
+  color: var(--color-primary-dark);
+  background: var(--color-bg);
+}
+.debate-library-tabs > button[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.debate-library-hint {
+  margin: 16px 2px 12px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.debate-library-records {
+  display: grid;
+  gap: 12px;
+}
+.debate-record {
+  position: relative;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+.debate-record-main {
+  display: grid;
+  width: 100%;
+  gap: 8px;
+  padding: 16px 44px 16px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
+}
+.debate-record-main > strong {
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.debate-record-main[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.debate-record-status {
+  justify-self: start;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-primary-dark);
+  background: var(--color-primary-surface);
+}
+.debate-record-status.is-finished {
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+}
+.debate-record-goal {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.debate-record-main > time {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+.debate-record-main > svg {
+  position: absolute;
+  right: 16px;
+  top: calc(50% - 9px);
+  color: var(--color-text-secondary);
+}
+.debate-library-more {
+  display: grid;
+  gap: 12px;
+  padding: 20px 0;
+}
+.debate-library-more > p {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* 三场景入口：同等分量的横向卡片，保留原场景图形。 */
+.sound-scenes .sound-scene-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  height: 138px;
+  padding: 11px;
+  border-radius: 20px;
+}
+.sound-scenes .sound-scene-art {
+  grid-template-columns: minmax(0, 1fr);
+  flex: 0 0 108px;
+  width: 108px;
+  height: 114px;
+  min-height: 0;
+  margin: 0;
+  border-radius: 15px;
+  background: var(--color-primary-surface);
+  overflow: hidden;
+}
+.sound-scenes .sound-scene-art > .sound-motif {
+  transform: scale(0.72);
+}
+.sound-scenes .sound-scene-art > .sound-motif--conversation {
+  transform: scale(0.62);
+}
+.sound-scenes .sound-scene-art > .sound-motif--orbit {
+  transform: scale(1);
+}
+.sound-scenes .sound-scene-copy {
+  gap: 6px;
+  padding: 0 3px 16px 0;
+  min-width: 0;
+}
+.sound-scenes .sound-scene-copy strong {
+  font-size: 21px;
+}
+.sound-scenes .sound-scene-copy > span {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.sound-scenes .sound-scene-arrow {
+  width: 30px;
+  height: 30px;
+  right: 12px;
+  bottom: 12px;
+}
+.sound-scenes .sound-scene-status {
+  top: auto;
+  bottom: 2px;
+  right: 0;
+  left: 0;
+  padding: 3px;
+  text-align: center;
+  border-radius: 0;
+  font-size: 9px;
+  background: #eef2fff0;
+}
+.debate-scene-motif {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+@media (max-width: 359px) {
+  .sound-scenes .sound-scene-art {
+    flex-basis: 88px;
+    width: 88px;
+  }
+  .sound-scenes .sound-scene-card {
+    gap: 11px;
+  }
+  .sound-scenes .sound-scene-copy strong {
+    font-size: 19px;
+  }
+  .debate-stage--choosing {
+    height: 246px;
+  }
+  .debate-actor {
+    width: 76px;
+  }
+  .debate-actor .debate-mascot {
+    width: 76px;
+    height: 80px;
+  }
+  .debate-stage-actors {
+    left: 8px;
+    right: 8px;
+  }
+}
+@media (max-height: 720px) {
+  .sound-scenes .sound-scene-card {
+    height: 124px;
+  }
+  .sound-scenes .sound-scene-art {
+    height: 100px;
+  }
+  .debate-room .debate-header {
+    height: 46px;
+  }
+  .debate-room .debate-stage {
+    height: 166px;
+  }
+  .debate-room .debate-actor .debate-mascot {
+    width: 70px;
+    height: 74px;
+  }
+  .debate-room .debate-stage-actors {
+    bottom: 31px;
+  }
+  .debate-room .debate-stage-actors > .debate-scale {
+    height: 78px;
+  }
+  .debate-room .debate-scale-label {
+    top: 5px;
+  }
+  .debate-room .debate-topic-heading {
+    padding-bottom: 8px;
+  }
+  .debate-room .debate-topic-heading h2 {
+    font-size: 15px;
+  }
+}
+@media (max-height: 650px) {
+  .debate-preparing-scene {
+    height: 160px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .debate-mascot *,
+  .debate-preparing-art *,
+  .debate-progress i,
+  .debate-wait-dots {
+    animation: none !important;
+  }
+  .debate-scale-beam,
+  .debate-scale-pan {
+    transition: none;
+  }
+}
+
+/* 自定辩题：已确认的题目只读，场景和边界可在选边前完善。 */
+.debate-mode-switch {
+  display: flex;
+  min-height: 48px;
+  margin: 16px 0 24px;
+  padding: 2px;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 14px;
+  background: var(--color-primary-surface);
+}
+.debate-mode-switch button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.debate-mode-switch button[aria-pressed="true"] {
+  color: white;
+  background: var(--gradient-brand);
+}
+.debate-mode-switch button[data-pressed="true"] {
+  filter: brightness(0.93);
+}
+.debate-goal-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  background: var(--color-bg);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.debate-goal-selector > svg:first-child {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+.debate-goal-selector > strong {
+  white-space: nowrap;
+  font-size: 13px;
+}
+.debate-goal-selector > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.debate-goal-selector[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.debate-topic-form {
+  margin-top: 32px;
+}
+.debate-form-heading {
+  display: block;
+  color: var(--color-text);
+  font-size: 17px;
+  font-weight: 700;
+}
+.debate-form-hint {
+  margin: 10px 0 16px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.debate-title-field {
+  position: relative;
+  margin: 16px 0;
+}
+.debate-title-field textarea,
+.debate-setup-field textarea,
+.debate-boundary-row textarea {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+  resize: none;
+}
+.debate-title-field textarea {
+  min-height: 140px;
+  padding-bottom: 32px;
+}
+.debate-title-field textarea::placeholder {
+  color: var(--color-text-secondary);
+}
+.debate-title-field > span {
+  position: absolute;
+  right: 13px;
+  bottom: 10px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  pointer-events: none;
+}
+.debate-topic-form > .debate-primary {
+  margin-top: 26px;
+}
+.debate-topic-feedback {
+  margin: 20px 0 28px;
+  padding: 16px;
+  border-radius: 15px;
+  background: var(--color-primary-surface);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.debate-topic-feedback h3 {
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+.debate-topic-feedback > p:first-of-type,
+.debate-topic-feedback small {
+  color: var(--color-text-secondary);
+}
+.debate-topic-feedback small {
+  display: block;
+  margin: 14px 0 5px;
+  font-size: 12px;
+}
+.debate-topic-suggestion {
+  padding: 10px;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 9px;
+  background: var(--color-bg);
+}
+.debate-topic-feedback .debate-secondary {
+  width: auto;
+  min-height: 40px;
+  margin: 16px auto 0;
+  padding: 7px 24px;
+  font-size: 14px;
+}
+.debate-custom-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: calc(100dvh - var(--safe-top) - 100px);
+}
+.debate-setup-goal {
+  margin: -2px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  text-align: center;
+}
+.debate-validation-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--color-primary-surface);
+  font-size: 13px;
+}
+.debate-validation-badge > svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+.debate-validation-badge > span {
+  margin-left: auto;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.debate-custom-setup h2,
+.debate-setup-field > span {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.debate-confirmed-title {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.debate-boundary-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.debate-boundary-row textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+}
+.debate-boundary-row .ui-icon-button {
+  width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  font-size: 24px;
+}
+.debate-add-boundary {
+  min-height: 44px;
+  padding: 5px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.debate-add-boundary[data-pressed="true"],
+.debate-boundary-row button[data-pressed="true"] {
+  background: var(--color-primary-surface);
+}
+.debate-fixed-positions {
+  display: grid;
+  gap: 8px;
+}
+.debate-fixed-positions p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.debate-fixed-positions strong {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.debate-setup-actions .debate-form-hint {
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.debate-setup-actions {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.debate-topic-feedback h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.debate-feedback-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 50%;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-style: normal;
+  flex-shrink: 0;
+}
+
+.debate-title-field textarea:focus,
+.debate-setup-field textarea:focus,
+.debate-boundary-row textarea:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+.debate-title-field textarea:focus-visible:not([data-pointer-focus="true"]),
+.debate-setup-field textarea:focus-visible:not([data-pointer-focus="true"]),
+.debate-boundary-row textarea:focus-visible:not([data-pointer-focus="true"]) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 固定轮次：两种出题方式共用的轮数配置。 */
+.debate-rounds {
+  margin: 18px 0 20px;
+}
+.debate-rounds h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.debate-round-options {
+  display: flex;
+  gap: 8px;
+}
+.debate-round-options > button {
+  position: relative;
+  flex: 1;
+  min-height: 44px;
+  padding: 9px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.debate-round-options > button[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+.debate-round-options > button > svg {
+  position: absolute;
+  right: 9px;
+  top: calc(50% - 8px);
+}
+.debate-round-options > button[data-pressed="true"] {
+  background: var(--color-primary-tint);
+}
+.debate-round-options > button:disabled {
+  opacity: 0.55;
+}
+.debate-round-options > button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.debate-rounds > p {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* 得分球用颜色表示价值，盘内不叠加数字。 */
+.debate-stage--rounds {
+  --debate-score-1: #6bd9c3;
+  --debate-score-1-shade: #32b7a8;
+  --debate-score-2: #b39bef;
+  --debate-score-2-shade: #7d62cf;
+  --debate-score-3: #f4cd65;
+  --debate-score-3-shade: #dca63c;
+  height: 244px;
+}
+.debate-stage--rounds .debate-stage-actors {
+  left: 6px;
+  right: 6px;
+  bottom: 48px;
+  gap: 0;
+}
+.debate-stage--rounds .debate-actor {
+  width: 76px;
+  flex-shrink: 1;
+  gap: 6px;
+}
+.debate-stage--rounds .debate-actor .debate-mascot {
+  width: 76px;
+  height: 82px;
+}
+.debate-stage--rounds .debate-actor > span:last-child:not(.debate-mascot) {
+  padding: 2px 7px;
+}
+.debate-stage--rounds .debate-stage-actors > .debate-scale {
+  width: 164px;
+  height: 142px;
+  margin-bottom: 0;
+}
+.debate-stage--rounds .debate-scale-beam,
+.debate-stage--rounds .debate-scale-pan {
+  transition-duration: 0.55s;
+}
+.debate-score-footer {
+  position: absolute;
+  z-index: 2;
+  bottom: 10px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.debate-score-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 10px;
+  border-right: 1px solid var(--color-primary-border);
+}
+.debate-score-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+.debate-score-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff, var(--orb-color) 48%, var(--orb-shade));
+}
+.debate-score-dot--1 {
+  --orb-color: var(--debate-score-1);
+  --orb-shade: var(--debate-score-1-shade);
+}
+.debate-score-dot--2 {
+  --orb-color: var(--debate-score-2);
+  --orb-shade: var(--debate-score-2-shade);
+}
+.debate-score-dot--3 {
+  --orb-color: var(--debate-score-3);
+  --orb-shade: var(--debate-score-3-shade);
+}
+.debate-score-footer .debate-balance-status {
+  position: static;
+  transform: none;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+.debate-score-zero {
+  position: absolute;
+  z-index: 2;
+  top: 48px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+.debate-result-title + .debate-stage--rounds {
+  height: 244px;
+}
+.debate-result-title + .debate-stage--rounds .debate-stage-actors {
+  bottom: 48px;
+}
+@media (max-width: 340px) {
+  .debate-stage--rounds .debate-stage-actors > .debate-scale {
+    width: 150px;
+  }
+  .debate-stage--rounds .debate-actor .debate-mascot {
+    width: 64px;
+    height: 72px;
+  }
+  .debate-score-footer {
+    gap: 7px;
+  }
+  .debate-score-legend {
+    gap: 7px;
+    padding-right: 7px;
+  }
+}
+@media (max-height: 780px) {
+  .debate-entry-hero h2 {
+    margin-top: 12px;
+  }
+  .debate-entry-hero {
+    padding-bottom: 4px;
+  }
+  .debate-targets {
+    margin-bottom: 14px;
+  }
+  .debate-rounds {
+    margin: 14px 0 16px;
+  }
+}
+@media (max-height: 720px) {
+  .debate-room .debate-stage--rounds {
+    height: 166px;
+  }
+  .debate-room .debate-stage--rounds .debate-stage-actors {
+    bottom: 34px;
+  }
+  .debate-room .debate-stage--rounds .debate-stage-actors > .debate-scale {
+    width: 140px;
+    height: 112px;
+  }
+  .debate-room .debate-stage--rounds .debate-actor .debate-mascot {
+    width: 60px;
+    height: 64px;
+  }
+  .debate-room .debate-stage--rounds .debate-score-footer {
+    bottom: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .debate-stage--rounds .debate-scale-beam,
+  .debate-stage--rounds .debate-scale-pan {
+    transition: none;
+  }
+}

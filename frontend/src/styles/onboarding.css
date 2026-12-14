@@ -1,0 +1,191 @@
+/* Contextual learning hints. */
+.guide-slot {
+  flex-shrink: 0;
+}
+.guide-anchor {
+  min-height: 1px;
+  width: 100%;
+}
+.guide-inline {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 10px 0;
+  padding: 12px 13px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.guide-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--color-primary-surface);
+  color: var(--color-primary);
+}
+.guide-hint-copy {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.guide-hint-copy strong {
+  display: block;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+.guide-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin: -6px -5px -6px 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 21px;
+  line-height: 1;
+}
+.guide-close:active {
+  background: var(--color-primary-surface);
+}
+.guide-floating-root {
+  position: fixed;
+  inset: 0;
+  z-index: 850;
+  pointer-events: none;
+}
+.guide-floating {
+  position: fixed;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid var(--color-border);
+  border-radius: 19px;
+  padding: 16px;
+  box-shadow:
+    0 12px 36px rgba(15, 23, 42, 0.1),
+    0 2px 6px rgba(15, 23, 42, 0.035);
+  pointer-events: auto;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  animation: guide-arrive 240ms ease both;
+}
+.guide-pointer {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  transform: translateX(-50%) rotate(45deg);
+  z-index: 1;
+}
+.guide-pointer.is-above {
+  border-left: 0;
+  border-top: 0;
+}
+.guide-pointer.is-below {
+  border-right: 0;
+  border-bottom: 0;
+}
+.guide-target-ring {
+  position: fixed;
+  border: 1px solid var(--color-primary-light);
+  border-radius: 14px;
+  box-shadow: 0 0 0 4px var(--color-primary-surface);
+  pointer-events: none;
+}
+.guide-prompts {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.guide-prompts button {
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  padding: 6px 12px;
+  background: var(--color-surface);
+  color: var(--color-primary-dark);
+  font-size: 12px;
+}
+.lesson-reading-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 14px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.lesson-reading-tools select {
+  font: inherit;
+  padding: 10px 12px;
+  min-height: 44px;
+  border: 1px solid var(--color-primary-surface);
+  border-radius: 18px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+@keyframes guide-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-floating {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (prefers-contrast: more) {
+  .guide-hint-copy {
+    color: var(--color-text-secondary);
+  }
+  .guide-floating,
+  .guide-inline {
+    border-color: var(--color-primary-border);
+  }
+}
+.guide-target-ring.is-emphasized {
+  border-width: 2px;
+}
+.guide-close {
+  color: var(--color-text-secondary);
+}
+.result-suggestions .suggestion-chip {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border-color: var(--color-border);
+  border-radius: 18px;
+}
+.guide-floating.is-compact {
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--color-bg);
+}
+.guide-floating.is-compact .guide-hint-copy strong[hidden] {
+  display: none;
+}

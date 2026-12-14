@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "hand": {
+    "file": "lesson-hand.webp",
+    "width": 480,
+    "height": 512,
+    "anchor": {
+      "x": 4.316,
+      "y": 63.281
+    },
+    "displayWidth": 132
+  },
+  "eraser": {
+    "file": "lesson-eraser.webp",
+    "width": 512,
+    "height": 344,
+    "anchor": {
+      "x": 255.43,
+      "y": 238.066
+    },
+    "displayWidth": 108
+  }
+}

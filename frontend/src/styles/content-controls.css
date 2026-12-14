@@ -1,0 +1,268 @@
+.os-mode.os-manage {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 12px 0 20px;
+}
+
+.lesson-booking-tabs {
+  display: flex;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 16px;
+  background: var(--color-surface);
+  margin-bottom: 12px;
+}
+.lesson-booking-tabs button {
+  flex: 1;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 14px;
+}
+.lesson-booking-tabs button[aria-pressed="true"] {
+  background: var(--color-primary-surface);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.lesson-reserve-sheet {
+  border-radius: 28px 28px 0 0;
+  max-height: 92dvh;
+}
+.lesson-reserve-body {
+  padding: 4px 20px 16px;
+  /* 统一间距, 覆盖基础样式里的 18px; 各区块不再叠加 margin-top */
+  gap: 14px;
+}
+.lesson-reserve-body .lesson-reserve-selected-kp {
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-surface);
+  padding: 12px 14px;
+  margin-bottom: 0;
+  align-items: flex-start;
+}
+.lesson-reserve-body .lesson-reserve-kp-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lesson-reserve-kp-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.lesson-reserve-kp-row span {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+.lesson-reserve-kp-row strong {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+.lesson-reserve-body .lesson-reserve-kp-domain {
+  margin-top: 12px;
+}
+.lesson-reserve-body .lesson-reserve-duration-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.lesson-reserve-body .lesson-reserve-duration {
+  border-radius: 14px;
+  min-height: 46px;
+}
+.lesson-reserve-body .lesson-reserve-presets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.lesson-reserve-body .lesson-reserve-preset {
+  min-height: 48px;
+  border-radius: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.lesson-daily-time {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  background: var(--color-surface);
+  border-radius: 24px;
+  padding: 14px 12px;
+}
+.lesson-daily-time input {
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-text);
+  font: 500 36px/1.2 var(--font-sans);
+  max-width: 100%;
+}
+.lesson-daily-time span,
+.lesson-daily-time small {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.lesson-booking-target {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 12px 14px;
+}
+.lesson-booking-target > span:last-child {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.lesson-booking-badge {
+  color: var(--color-primary);
+  font-size: 12px;
+}
+.lesson-booking-option {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-surface);
+  padding: 20px;
+  margin-bottom: 12px;
+  text-align: left;
+  color: var(--color-text);
+  font: inherit;
+}
+.lesson-booking-option span {
+  font-size: 18px;
+  font-weight: 600;
+}
+.lesson-booking-option small {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+.lesson-booking-option b {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  color: var(--color-primary);
+}
+
+/* 每日预约的目标列表: 目标可能多达十来个, 行距紧凑, 列表在弹层内滚动,
+   返回按钮固定在底部 footer (见 DailyLessonBookings) */
+.lesson-booking-targets .lesson-booking-option {
+  padding: 14px 16px;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.lesson-booking-targets .lesson-booking-option span {
+  font-size: 16px;
+}
+.lesson-booking-entry .lesson-picker-footer .btn-secondary {
+  width: 100%;
+}
+.lesson-daily-rules {
+  margin: 24px 0;
+}
+.lesson-daily-rules h3 {
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+.lesson-daily-rule {
+  display: flex;
+  gap: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.lesson-daily-rule-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  color: var(--color-text);
+  text-align: left;
+  padding: 0;
+}
+.lesson-daily-rule-main > strong {
+  font-size: 32px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.lesson-daily-rule-main strong small {
+  font-size: 12px;
+  font-weight: 400;
+  margin-left: 8px;
+}
+.lesson-daily-rule-main small,
+.lesson-daily-rule-main span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+.lesson-daily-rule-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.lesson-daily-rule-actions > button:last-child {
+  border: 0;
+  background: transparent;
+  padding: 8px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.lesson-rule-switch {
+  border: 0;
+  background: var(--color-border);
+  width: 48px;
+  height: 28px;
+  border-radius: 20px;
+  padding: 3px;
+}
+.lesson-rule-switch span {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  transition: transform 150ms ease;
+}
+.lesson-rule-switch[aria-checked="true"] {
+  background: var(--color-primary);
+}
+.lesson-rule-switch[aria-checked="true"] span {
+  transform: translateX(20px);
+}
+.lesson-booking-option:active,
+.lesson-booking-tabs button:active,
+.lesson-daily-rule-main:active {
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-rule-switch span {
+    transition: none;
+  }
+}
+
+.lesson-reserve-sheet .lesson-picker-confirm {
+  background: var(--color-primary);
+}
+.lesson-reserve-sheet .lesson-reserve-duration.selected,
+.lesson-reserve-sheet .lesson-reserve-preset.selected {
+  background: var(--color-primary-surface);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary);
+}

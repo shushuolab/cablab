@@ -1,0 +1,12 @@
+{
+  "packages": {
+    "roughjs": "4.6.6",
+    "perfect-freehand": "1.2.3",
+    "path-data-parser": "0.1.0",
+    "points-on-path": "0.2.1",
+    "points-on-curve": "0.2.0"
+  },
+  "sha256": "593462182e2dc9ee985a87ff1c14045ccd419bb24ec2d5a91cc0c838207f9e45",
+  "rebuild": "npm ci --prefix frontend && node scripts/build-lesson-ink.mjs",
+  "runtime": "quickjs 1.19.4; no Node, DOM, network or filesystem API exposed"
+}

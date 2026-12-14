@@ -1,0 +1,243 @@
+/* 形象设置与另外两种角色的动作。三种形象共用 64 × 64 画布。 */
+.mascot-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 28px;
+  margin-bottom: 24px;
+  background: radial-gradient(ellipse at 50% 38%, #eeebff 0%, var(--color-bg) 72%);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+}
+
+.mascot-preview-stage {
+  position: relative;
+  width: 144px;
+  height: 144px;
+  margin-bottom: 18px;
+}
+
+.mascot-preview-stage .home-mascot-shadow {
+  width: 100px;
+  height: 12px;
+}
+
+.mascot-preview h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: var(--color-text);
+}
+
+.mascot-preview p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.mascot-options {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mascot-options legend {
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.mascot-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 92px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-bg);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.mascot-option--selected {
+  border-color: var(--color-primary);
+  background: #f6f4ff;
+}
+
+.mascot-option:has(input:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.mascot-option-art {
+  position: relative;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+}
+
+.mascot-option-art .home-mascot-svg,
+.mascot-option-art .home-mascot-shadow,
+.settings-mascot-icon .home-mascot-svg,
+.settings-mascot-icon .home-mascot-shadow {
+  animation: none;
+}
+
+.mascot-option-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.mascot-option-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.mascot-option-description {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.mascot-option input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.settings-mascot-icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin: -2px;
+}
+
+.settings-mascot-icon .home-mascot-shadow {
+  display: none;
+}
+
+.home-mascot-fold-ear,
+.home-mascot-fold-tail,
+.home-mascot-fold-face,
+.home-mascot-hollow-body,
+.home-mascot-hollow-face {
+  transform-box: view-box;
+  transition: transform 0.24s ease;
+}
+
+.home-mascot-fold-ear {
+  transform-origin: 22px 30px;
+  animation: mascotFoldEar 7.8s ease-in-out infinite;
+}
+
+.home-mascot-fold-tail {
+  transform-origin: 26px 51px;
+  animation: mascotFoldTail 7.8s ease-in-out infinite;
+}
+
+.home-mascot-fold-face {
+  transform-origin: 33px 40px;
+}
+
+.home-mascot-hollow-body {
+  transform-origin: 32px 58px;
+  animation: mascotHollowLean 7.8s ease-in-out infinite;
+}
+
+.home-mascot-hollow-face {
+  animation: mascotGaze 7.8s ease-in-out infinite;
+}
+
+@keyframes mascotFoldEar {
+  0%,
+  68%,
+  100% {
+    transform: rotate(0);
+  }
+  76%,
+  84% {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes mascotFoldTail {
+  0%,
+  68%,
+  100% {
+    transform: rotate(0);
+  }
+  76%,
+  84% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes mascotHollowLean {
+  0%,
+  68%,
+  100% {
+    transform: skewX(0);
+  }
+  76%,
+  84% {
+    transform: skewX(-5deg);
+  }
+}
+
+:is(.home-mascot-hit, .home-carousel-create-mascot):active .home-mascot-fold-ear {
+  animation: none;
+  transform: rotate(16deg);
+}
+
+:is(.home-mascot-hit, .home-carousel-create-mascot):active .home-mascot-fold-face {
+  transform: translateY(2px) rotate(5deg);
+}
+
+:is(.home-mascot-hit, .home-carousel-create-mascot):active .home-mascot-hollow-body {
+  animation: none;
+  transform: scale(1.06, 0.9);
+}
+
+.home-mascot--dragging .home-mascot-hit .home-mascot-fold-ear {
+  animation: none;
+  transform: rotate(-13deg);
+}
+
+.home-mascot--dragging .home-mascot-hit .home-mascot-fold-tail {
+  animation: none;
+  transform: rotate(-15deg);
+}
+
+.home-mascot--dragging .home-mascot-hit .home-mascot-hollow-body {
+  animation: none;
+  transform: scale(0.92, 1.07);
+}
+
+/* 列表中的缩略图静止，突出当前形象的大预览。 */
+:is(.mascot-option-art, .settings-mascot-icon) svg * {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.home-mascot-svg--fold, .home-mascot-svg--hollow) *,
+  .mascot-option {
+    animation: none;
+    transition: none;
+  }
+}

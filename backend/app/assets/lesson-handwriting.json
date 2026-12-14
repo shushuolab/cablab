@@ -1,0 +1,9 @@
+{
+  "font": "Xiaolai Regular",
+  "version": "3.126",
+  "source": "https://github.com/lxgw/kose-font/releases/tag/v3.126",
+  "original_sha256": "e2f68daf0e72777a8cf58bc83de1b98634b251e537ddbfca24b0ae50d1802da2",
+  "gzip_sha256": "98976f06c3aa9064c18f8eb8f42d02d517ad4b6bd979fbe273d31ee136834b69",
+  "license": "HANDWRITING-LICENSE.txt",
+  "note": "原始完整TTF经gzip压缩；运行时只在服务器解压并将文字渲染为独立图层。"
+}
